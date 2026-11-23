@@ -1,0 +1,13 @@
+echo ==DUP1==; grep -nE "^id=|^uuid=|autoconnect|powersave|timestamp" "/mnt/
+simplisafe/system-connections/NETGEAR77 1" 2>&1
+==DUP1==
+2:id=NETGEAR77 1
+3:uuid=f1b845c0-2c6b-4fb9-adf0-2efa47bdff0f
+/ # echo ==ANYPS==; grep -rl powersave /mnt/simplisafe/system-connections/ 2>/de
+v/null; echo end
+==ANYPS==
+end
+/ # echo ==COUNT==; ls /mnt/simplisafe/system-connections/ | wc -l
+==COUNT==
+21
+/ # 

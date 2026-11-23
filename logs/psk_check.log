@@ -1,0 +1,37 @@
+mount -t ubifs ubi0:data /mnt -o ro 2>/dev/null; echo mounted
+[   41.799527] UBIFS: recovery needed
+[   41.829782] UBIFS: recovery deferred
+[   41.833491] UBIFS: mounted UBI device 0, volume 1, name "data", R/O mode
+[   41.840174] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   41.849305] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[   41.858942] UBIFS: reserved for root: 0 bytes (0 KiB)
+[   41.863989] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+mounted
+/ # echo ==CUR_SEC==; grep -nE "key-mgmt|psk-flags|auth-alg|proto|^psk=" /mnt/si
+mplisafe/system-connections/NETGEAR77 | sed "s/psk=.*/psk=<redacted>/"
+==CUR_SEC==
+18:auth-alg=open
+20:key-mgmt=wpa-psk
+22:proto=
+23:psk=<redacted>
+/ # echo cur_has_psk:; grep -c "^psk=" /mnt/simplisafe/system-connections/NETGEA
+R77; echo cur_psk_md5:; grep "^psk=" /mnt/simplisafe/system-connections/NETGEAR7
+7 | md5sum
+cur_has_psk:
+1
+cur_psk_md5:
+<md5 redacted>
+/ # echo ==BAK_SEC==; grep -nE "key-mgmt|psk-flags|auth-alg|proto|^psk=" /mnt/NE
+TGEAR77.bak | sed "s/psk=.*/psk=<redacted>/"
+==BAK_SEC==
+17:auth-alg=open
+19:key-mgmt=wpa-psk
+21:proto=
+22:psk=<redacted>
+/ # echo bak_has_psk:; grep -c "^psk=" /mnt/NETGEAR77.bak; echo bak_psk_md5:; gr
+ep "^psk=" /mnt/NETGEAR77.bak | md5sum
+bak_has_psk:
+1
+bak_psk_md5:
+<md5 redacted>
+/ # 

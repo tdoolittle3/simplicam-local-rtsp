@@ -1,0 +1,11 @@
+--- /opt/oryx/apps/apps_launcher.acs.bak
++++ /opt/oryx/apps/apps_launcher.acs
+@@ -91,7 +91,7 @@
+     name = "RTSP Service",
+     filename ="rtsp_svc",
+     type = 9,
+-    enable = false,
++    enable = true,
+     -- DHOLIGAN 013117 - Disable RTSP server
+   },
+   {

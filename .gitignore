@@ -1,0 +1,23 @@
+# Captures and scratch output
+*.h264
+*.mp4
+*.mkv
+cap*.jpg
+__pycache__/
+*.pyc
+
+# Never commit Wi-Fi profiles, device certs/keys, or camera firmware dumps
+*.nmconnection
+system-connections/
+NETGEAR*
+*.pem
+*.crt
+*.key
+*.bin
+*.img
+firmware/
+
+# Local env / editor
+.env
+.vscode/
+.claude/settings.local.json

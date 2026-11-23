@@ -1,0 +1,101 @@
+cat /mnt/simplisafe/camera/bin/applicationServices.sh
+#!/bin/sh
+set +e
+# export AM_ORYX_LOG_LEVEL=6
+# export AM_ORYX_LOG_TARGET=file:/var/log/oryx
+/sbin/modprobe ov2732_mipi
+/bin/dmesg | /bin/grep "No ACK from address 0x20" -q
+if [ $? == 1 ]; then
+    # This is the indoor 1080p camera.
+    /bin/ln -s -f /etc/oryx/sensor/ov2732.acs /etc/oryx/sensor/ovsensor.acs
+    /bin/sed -i 's/sensor_shutter_max\s*=\s*15/sensor_shutter_max = 30/g' /etc/oryx/image/iq_config.acs
+    /bin/sed -i 's/mode\s*=\s*"auto"/mode         = "mode4"/g' /etc/oryx/video/features.acs
+    /bin/echo "OV2732 initialized"
+    /bin/echo gpio > /sys/class/leds/ir_u/trigger
+    /bin/echo 26 > /sys/class/leds/ir_u/gpio
+else
+    /sbin/rmmod ov2732_mipi
+    /sbin/modprobe ov9710
+    /bin/ln -s -f /etc/oryx/sensor/ov9710.acs /etc/oryx/sensor/ovsensor.acs
+    /bin/sed -i 's/sensor_shutter_max\s*=\s*30/sensor_shutter_max = 20/g' /etc/oryx/image/iq_config.acs
+    /bin/sed -i 's/mode\s*=\s*"auto"/mode         = "mode4"/g' /etc/oryx/video/features.acs
+    /bin/sed -i 's/hdr\s*=\s*"2x"/hdr         = "none"/g' /etc/oryx/video/features.acs
+    #/bin/sed -i 's/mode\s*=\s*"mode4"/mode         = "auto"/g' /etc/oryx/video/features.acs
+    /bin/echo "OV9710 Initialized"
+fi
+
+get_battery_adc_value()
+{
+    __BATTERY_ADC=$(/usr/bin/printf "%d\n" $(/bin/grep 'adc2=0x' /sys/devices/e8000000.apb/e801d000.adc/adcsys | /usr/bin/cut -c 6-))
+}
+
+get_battery_adc_avg()
+{
+    get_battery_adc_value
+    ADC1=${__BATTERY_ADC}
+    get_battery_adc_value
+    ADC2=${__BATTERY_ADC}
+    get_battery_adc_value
+    ADC3=${__BATTERY_ADC}
+    get_battery_adc_value
+    ADC4=${__BATTERY_ADC}
+    get_battery_adc_value
+    ADC5=${__BATTERY_ADC}
+    __BATTERY_ADC=$(((${ADC1}+${ADC2}+${ADC3}+${ADC4}+${ADC5})/5))
+}
+
+if [ -f "/opt/simplisafe/camera/bin/mptool" ]; then
+    /bin/echo "MP Tool detected. Not running apps_launcher"
+else
+    LOGFILE=/var/log/simplisafe.log.0000000000
+    BATTERY_ADC_THRESHOLD_HIGH_FILE=/opt/simplisafe/camera/etc/battery_adc_threshold_high
+    if [ -f "/opt/simplisafe/camera/bin/db100a_camera" ] && [ -f "${BATTERY_ADC_THRESHOLD_HIGH_FILE}" ]; then
+        if [ ! -f "/sys/class/gpio/gpio48/value" ]; then
+            /bin/echo 48 > /sys/class/gpio/export
+        fi
+
+        /bin/echo out > /sys/class/gpio/gpio48/direction
+        /bin/echo 1 > /sys/class/gpio/gpio48/value
+        /bin/sleep 0.1
+        get_battery_adc_avg
+        LINE_VOLTAGE_ADC=${__BATTERY_ADC}
+        /bin/echo 0 > /sys/class/gpio/gpio48/value
+        /bin/sleep 0.1
+
+        # Line voltage must be greater than 8.0 V to go into low power mode
+        if [ "${LINE_VOLTAGE_ADC}" -gt "353" ]; then
+            BATTERY_TOO_LOW_ADC_VALUE=$(head -n 1 ${BATTERY_ADC_THRESHOLD_HIGH_FILE})
+            get_battery_adc_avg
+            if [ "${__BATTERY_ADC}" -lt "${BATTERY_TOO_LOW_ADC_VALUE}" ]; then
+                /bin/echo 0 | /usr/bin/tee /sys/class/leds/red/brightness /sys/class/leds/green/brightness /sys/class/leds/blue/brightness /sys/class/leds/ir/brightness >/dev/null
+            fi
+            while [ "${__BATTERY_ADC}" -lt "${BATTERY_TOO_LOW_ADC_VALUE}" ]; do
+                /bin/echo Battery ADC "${__BATTERY_ADC}" lower than ${BATTERY_TOO_LOW_ADC_VALUE} >> "${LOGFILE}"
+                /bin/echo 2 > /sys/class/leds/ir/brightness
+                /bin/echo 0 > /sys/class/leds/ir/brightness
+                /bin/sleep 10
+                get_battery_adc_avg
+            done
+            /bin/echo Battery ADC "${__BATTERY_ADC}" has met the low battery threshold of "${BATTERY_TOO_LOW_ADC_VALUE}". >> "${LOGFILE}"
+        else
+            /bin/echo Line voltage is below 8.0 V >> "${LOGFILE}"
+        fi
+    fi
+
+    /usr/bin/apps_launcher -w >> /var/log/ambarella.log 2>&1
+
+    # If for any reason the apps_launcher cannot start, restore everything except WiFi settings from the RO partition and reboot
+    /bin/sleep 20
+    if $(/bin/grep -q 'apps\_launcher met error\, clean all services and quit\!' /var/log/ambarella.log); then
+        /bin/umount /opt -l
+        /bin/mkdir /mnt/opt
+        /bin/mount -t ubifs /dev/ubi0_1 /mnt/opt
+        /bin/rm -rf /mnt/opt/*
+        /bin/cp -rf /opt/* /mnt/opt/
+        /bin/umount /mnt/opt
+        /bin/rmdir /mnt/opt
+        /bin/mount /opt
+        /sbin/reboot
+    fi
+fi
+/ # 

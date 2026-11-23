@@ -1,0 +1,13 @@
+--- /opt/oryx/stream/filter/filter-audio-source-16k.acs.bak
++++ /opt/oryx/stream/filter/filter-audio-source-16k.acs
+@@ -44,8 +44,8 @@
+   channel          = "mono", -- mono, stereo
+   -- DHOLIGAN 012417 - Disabling all audio sources except speex
+   audio_type       = {
+-                       --"aac",
+-                       --"opus",
++                       "aac",
++                       "opus",
+                        --"g711",
+                        "speex",
+                        --"raw",

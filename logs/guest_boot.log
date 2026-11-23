@@ -1,0 +1,432 @@
+reboot -f
+Failed to read /proc/cmdline. Ignoring: No such file or directory
+Rebooting.
+[  568.049931] ambarella-wdt e800c000.wdt: ambarella_wdt_shutdown @ 4.
+[  568.057100] Restarting system.
+¶´Eb5Rþ[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Linux version 3.10.104 (user@e9f27eabdf4c) (gcc version 5.2.1 20151005 (Linaro GCC 5.2-2015.11-2) ) #1 PREEMPT Thu Jun 24 15:49:56 UTC 2021
+[    0.000000] CPU: ARMv7 Processor [414fc091] revision 1 (ARMv7), cr=10c53c7d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] Machine: Ambarella S2L (Flattened Device Tree), model: Ambarella S2LM SS001 Board
+[    0.000000] Memory policy: ECC disabled, Data cache writeback
+[    0.000000] Ambarella:      AHB = 0xe0000000[0xe0000000],0x01000000 0
+[    0.000000] Ambarella:      APB = 0xe8000000[0xe8000000],0x01000000 0
+[    0.000000] Ambarella:      PPM = 0x00000000[0xdfe00000],0x00200000 9
+[    0.000000] Ambarella:      AXI = 0xf0000000[0xf0000000],0x00030000 0
+[    0.000000] Ambarella:    DRAMC = 0xdffe0000[0xef000000],0x00020000 0
+[    0.000000] Ambarella:   DBGBUS = 0xec000000[0xec000000],0x00200000 0
+[    0.000000] Ambarella:  DBGFMEM = 0xee000000[0xee000000],0x01000000 0
+[    0.000000] Ambarella:   IAVMEM = 0x07000000[          ],0x09000000
+[    0.000000] Ambarella:    FBMEM = 0x07000000[          ],0x00000000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 27940
+[    0.000000] Kernel command line: console=ttyS0 ubi.mtd=lnx root=ubi0:rootfs ro rootfstype=ubifs init=/linuxrc debugconsole
+[    0.000000] PID hash table entries: 512 (order: -1, 2048 bytes)
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
+[    0.000000] Memory: 110MB = 110MB total
+[    0.000000] Memory: 106640k/106640k available, 6000k reserved, 0K highmem
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+[    0.000000]     fixmap  : 0xfff00000 - 0xfffe0000   ( 896 kB)
+[    0.000000]     vmalloc : 0x87000000 - 0xff000000   (1920 MB)
+[    0.000000]     lowmem  : 0x80000000 - 0x86e00000   ( 110 MB)
+[    0.000000]     modules : 0x7f000000 - 0x80000000   (  16 MB)
+[    0.000000]       .text : 0x80008000 - 0x80444b10   (4339 kB)
+[    0.000000]       .init : 0x80445000 - 0x8046686c   ( 135 kB)
+[    0.000000]       .data : 0x80468000 - 0x804a9cb8   ( 264 kB)
+[    0.000000]        .bss : 0x804a9cb8 - 0x804cacb0   ( 132 kB)
+[    0.000000] NR_IRQS:240
+[    0.000000] sched_clock: 32 bits at 36MHz, resolution 27ns, wraps every 119304ms
+[    0.000000] Console: colour dummy device 80x30
+[    0.000000] console [ttyS0] enabled
+[    0.235340] Calibrating delay loop... 597.60 BogoMIPS (lpj=2988032)
+[    0.292599] pid_max: default: 32768 minimum: 301
+[    0.297304] Mount-cache hash table entries: 512
+[    0.305161] CPU: Testing write buffer coherency: ok
+[    0.310368] Setting up static identity map for 0x80334328 - 0x80334398
+[    0.319141] devtmpfs: initialized
+[    0.324132] pinctrl core: initialized pinctrl subsystem
+[    0.329622] NET: Registered protocol family 16
+[    0.334890] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.342293] Ambarella power management: Wed Aug 10 2016 
+[    0.347858] L310 cache controller enabled
+[    0.351897] l2x0: 8 ways, CACHE_ID 0x410000c8, AUX_CTRL 0x32020000, Cache size: 131072 B
+[    0.361626] ambarella-pinctrl e8009000.pinctrl: Ambarella pinctrl driver registered
+[    0.369655] ambarella-gpio gpio.0: Ambarella GPIO driver registered
+[    0.380009] bio: create slab <bio-0> at 0
+[    0.385099] ambarella-dma e0005000.dma: Ambarella DMA Engine 
+[    0.391887] ambarella-i2c e8003000.i2c: Ambarella I2C adapter[0] probed!
+[    0.399152] ambarella-i2c e8007000.i2c: Ambarella I2C adapter[2] probed!
+[    0.406689] Switching to clocksource ambarella-cs-timer
+[    0.418311] NET: Registered protocol family 2
+[    0.423630] TCP established hash table entries: 1024 (order: 1, 8192 bytes)
+[    0.430600] TCP bind hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.437063] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.443485] TCP: reno registered
+[    0.446704] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.452549] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.458965] NET: Registered protocol family 1
+[    0.463631] RPC: Registered named UNIX socket transport module.
+[    0.469536] RPC: Registered udp transport module.
+[    0.474275] RPC: Registered tcp transport module.
+[    0.478959] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.485788] ambarella-adc e801d000.adc: Ambarella ADC driver init
+[    0.493033] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.499335] jffs2: version 2.2. (NAND) Â© 2001-2006 Red Hat, Inc.
+[    0.505622] msgmni has been set to 208
+[    0.510696] NET: Registered protocol family 38
+[    0.515370] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    0.522797] io scheduler noop registered
+[    0.526703] io scheduler deadline registered
+[    0.530964] io scheduler cfq registered (default)
+[    0.535998] e8005000.uart: ttyS0 at MMIO 0xe8005000 (irq = 9) is a ambuart
+[    0.543277] ambarella-uart e0032000.uart: Serial[1] use txdma
+[    0.549011] ambarella-uart e0032000.uart: Serial[1] use rxdma
+[    0.554782] e0032000.uart: ttyS1 at MMIO 0xe0032000 (irq = 25) is a ambuart
+[    0.562607] brd: module loaded
+[    0.568302] loop: module loaded
+[    0.571705] Ambarella read-only mtdblock
+[    0.586976] ambarella-nand e0001000.nand: in ecc-[1]bit mode
+[    0.592669] ambarella_nand: Use On Flash BBT
+[    0.596991] NAND device: Manufacturer ID: 0x98, Chip ID: 0xda (Toshiba NAND 256MiB 3,3V 8-bit), 256MiB, page size: 2048, OOB size: 64
+[    0.609253] Bad block table found at page 131008, version 0x01
+[    0.615300] Bad block table found at page 130944, version 0x01
+[    0.621327] nand_read_bbt: bad block at 0x0000068c0000
+[    0.626467] nand_read_bbt: bad block at 0x000007fc0000
+[    0.631591] nand_read_bbt: bad block at 0x00000c000000
+[    0.636718] nand_read_bbt: bad block at 0x00000c020000
+[    0.641912] 8 ofpart partitions found on MTD device amba_nand
+[    0.647656] Creating 8 MTD partitions on "amba_nand":
+[    0.652704] 0x000000000000-0x000000020000 : "bst"
+[    0.658205] 0x000000020000-0x000000160000 : "bld"
+[    0.663653] 0x000000160000-0x0000002a0000 : "ptb"
+[    0.668987] 0x0000002a0000-0x000000aa0000 : "pba"
+[    0.674407] 0x000000aa0000-0x0000012a0000 : "pri"
+[    0.679757] 0x0000012a0000-0x00000a8a0000 : "lnx"
+[    0.685457] 0x00000a8a0000-0x00000aaa0000 : "add"
+[    0.690821] 0x00000aaa0000-0x00000f8a0000 : "adc"
+[    0.696676] mousedev: PS/2 mouse device common for all mice
+[    0.702648] ambarella-rtc e8015000.rtc: rtc core: registered rtc-ambarella as rtc0
+[    0.710709] ambarella-wdt e800c000.wdt: Ambarella Watchdog Timer Probed.
+[    0.717526] ambarella cpufreq driver init
+[    0.721756] leds-gpio leds.8: pins are not configured from the driver
+[    0.728679] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.734928] TCP: cubic registered
+[    0.738228] Initializing XFRM netlink socket
+[    0.742518] NET: Registered protocol family 17
+[    0.747023] VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 4
+[    0.754682] ThumbEE CPU extension supported.
+[    0.760195] UBI: attaching mtd5 to ubi0
+[    1.223840] UBI: scanning is finished
+[    1.235137] UBI: attached mtd5 (name "lnx", size 150 MiB) to ubi0
+[    1.241217] UBI: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    1.248041] UBI: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    1.254738] UBI: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    1.261588] UBI: good PEBs: 1198, bad PEBs: 2, corrupted PEBs: 0
+[    1.267582] UBI: user volume: 2, internal volumes: 1, max. volumes count: 128
+[    1.274706] UBI: max/mean erase counter: 5/1, WL threshold: 4096, image sequence number: 356773606
+[    1.283646] UBI: available PEBs: 0, total reserved PEBs: 1198, PEBs reserved for bad PEB handling: 38
+[    1.292855] UBI: background thread "ubi_bgt0d" started, PID 38
+[    1.298715] ambarella-rtc e8015000.rtc: setting system clock to 1970-01-01 00:09:29 UTC (569)
+[    1.345601] UBIFS: mounted UBI device 0, volume 0, name "rootfs", R/O mode
+[    1.352514] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    1.361623] UBIFS: FS size: 81010688 bytes (77 MiB, 638 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[    1.371263] UBIFS: reserved for root: 0 bytes (0 KiB)
+[    1.376311] UBIFS: media format: w4/r0 (latest is w4/r0), UUID B6425681-7A66-4817-BD18-6E9CE50AD1AC, small LPT model
+[    1.388784] VFS: Mounted root (ubifs filesystem) readonly on device 0:12.
+[    1.396923] devtmpfs: mounted
+[    1.400046] Freeing unused kernel memory: 132K (80445000 - 80466000)
+
+Welcome to [1;32mAmbarella Flexible Linux (2.5.0)[0m!
+
+         Expecting device dev-ttyS0.device...
+[[32m  OK  [0m] Reached target Remote File Systems.
+[[32m  OK  [0m] Reached target Paths.
+[[32m  OK  [0m] Reached target Swap.
+         Expecting device dev-ubi0_1.device...
+[[32m  OK  [0m] Created slice Root Slice.
+[[32m  OK  [0m] Created slice User and Session Slice.
+[[32m  OK  [0m] Listening on /dev/initctl Compatibility Named Pipe.
+[[32m  OK  [0m] Listening on Delayed Shutdown Socket.
+[[32m  OK  [0m] Listening on Journal Socket (/dev/log).
+[[32m  OK  [0m] Listening on udev Control Socket.
+[[32m  OK  [0m] Listening on udev Kernel Socket.
+[[32m  OK  [0m] Listening on Journal Socket.
+[[32m  OK  [0m] Created slice System Slice.
+[[32m  OK  [0m] Created slice system-serial\x2dgetty.slice.
+         Mounting POSIX Message Queue File System...
+         Starting Create list of required static device nodes...rrent kernel...
+         Starting udev Coldplug all Devices...
+         Mounting Debug File System...
+         Starting Setup Virtual Console...
+         Starting Load Kernel Modules...
+         Starting Apply Ambarella Specific Kernel Variables...
+         Starting Journal Service...
+[[32m  OK  [0m] Started Journal Service.
+[[32m  OK  [0m] Reached target Slices.
+         Starting Remount Root and Kernel File Systems...
+[[32m  OK  [0m] Started Create list of required static device nodes ...current kernel.
+[[32m  OK  [0m] Mounted POSIX Message Queue File System.
+[[32m  OK  [0m] Mounted Debug File System.
+[[32m  OK  [0m] Started Setup Virtual Console.
+[[32m  OK  [0m] Started Apply Ambarella Specific Kernel Variables.
+[    2.262724] i2c /dev entries driver
+[[32m  OK  [0m][    2.416512] dsp: module license 'Proprietary' taints kernel.
+ Started Remount Root and Kernel File Systems.
+[    2.451183] Disabling lock debugging due to kernel taint
+[    2.486070] SYSCLK:VOUT[27000000]
+[    2.489433] Vout notice: vout0:0 probed!
+[[32m  OK  [0m][    2.496365] SYSCLK:VOUT[27000000]
+ Started udev Co[    2.500795] Vout notice: vout1:1 probed!
+ldplug all Devices.
+[    2.627660] wm8974_amb.c :: __init wm8974_modinit(void)
+[    2.647064] wm8974 audio codec is provided by amba Wu Dongge
+         Starting Create Static Device Nodes in /dev...
+[[32m  OK  [0m] Started Create Static Device Nodes in /dev.
+         Starting udev Kernel Device Manager...
+[[32m  OK  [0m] Reached target Local File Systems (Pre).
+         Mounting /mnt...
+[    2.848168] systemd-udevd[74]: starting version 215
+         Mounting /var...
+         Mounting /tmp...
+[[32m  OK  [0m] Mounted /mnt.
+[[32m  OK  [0m] Mounted /tmp.
+[[32m  OK  [0m] Mounted /var.
+[[32m  OK  [0m] Started udev Kernel Device Manager.
+[    3.130969] ambarella-udc e0006000.udc: ambarella_udc: version 12 August 2015
+[    3.192917] ambarella-sd e0002000.sdmmc0: Slot0 use bounce buffer[0x85cc0000<->0x05ec0000]
+[    3.201172] ambarella-sd e0002000.sdmmc0: Slot0 req_size=0x00020000, segs=32, seg_size=0x00020000
+[    3.245995] usbcore: registered new interface driver usbfs
+[    3.251534] usbcore: registered new interface driver hub
+[    3.269362] input: gpio_keys.5 as /devices/gpio_keys.5/input/input0
+[[32m  OK  [0m] Found device /dev/ttyS0.
+[    3.295991] ambarella-crypto f0020000.crypto: Ambarella Media Processor Cryptography Engine probed(interrupt mode).
+         Mounting /var/lib/pulse...
+[    3.313966] input: pir.6 as /devices/pir.6/input/input1
+[    3.321380] ambarella-sd e0002000.sdmmc0: Slot0 use ADMA
+         Starting Load/Save Random Seed...
+[    3.345401] usbcore: registered new device driver usb
+[[32m  OK  [0m] Mounted /var/lib/pulse.
+[    3.442147] ambarella-sd e0002000.sdmmc0: 1 slots @ 46153846Hz
+[    3.475426] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[[32m  OK  [0m] Started Load/Save Random Seed.
+[    3.568096] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    3.619326] ambarella-ohci e0019000.ohci: Ambarella OHCI
+[    3.650335] ambarella-ohci e0019000.ohci: new USB bus registered, assigned bus number 1
+[    3.664743] AMBARELLA SoC Audio DUMMY Codec
+[    3.681235] snd_soc_card_amba sound.7:  wm8974-hifi <-> e001a000.i2s mapping ok
+[    3.714478] ambarella-ohci e0019000.ohci: irq 44, io mem 0xe0019000
+[    3.739962] snd_soc_card_amba sound.7:  AMBARELLA_DUMMY_CODEC <-> e001a000.i2s mapping ok
+[    3.776173] usb usb1: New USB device found, idVendor=1d6b, idProduct=0001
+[[32m  OK  [0m] Found device /dev/ubi0_1.
+[    3.825136] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+         Mounting /opt...
+[    3.865095] usb usb1: Product: Ambarella OHCI
+[    3.890408] usb usb1: Manufacturer: Linux 3.10.104 ohci_hcd
+[    3.916313] UBIFS: background thread "ubifs_bgt0_1" started, PID 111
+[    3.923397] usb usb1: SerialNumber: AmbUSB
+[    3.952045] hub 1-0:1.0: USB hub found
+[    3.955819] hub 1-0:1.0: 2 ports detected
+[    4.039210] UBIFS: mounted UBI device 0, volume 1, name "data"
+[[32m  OK  [0m] Reached target Sound Card.
+[    4.062335] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    4.075980] VIN: vin0: probed!
+[    4.079119] VIN: vin1: probed!
+[    4.083231] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[    4.108685] UBIFS: reserved for root: 0 bytes (0 KiB)
+[    4.114215] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+[    4.128338] amba_debug_init 248:248.
+[[32m  OK  [0m] Mounted /opt.
+[    4.147654] Vout notice: CVBS:0@1 probed!
+[[32m  OK  [0m] Reached target Local File Systems.
+         Starting Trigger Flushing of Journal to Persistent Storage...
+         Starting Update is Completed...
+[    4.206738] Vout notice: DBus-All:1@0 probed!
+         Starting Create Volatile Files and Directories...
+[[32m  OK  [0m] Started Update is Completed.
+[[32m  OK  [0m] Started Create Volatile Files and Directories.
+[    4.518800] systemd-journald[54]: Received request to flush runtime journal from PID 1
+[[32m  OK  [0m] Started Trigger Flushing of Journal to Persistent Storage.
+[    4.555067] cfg80211: Calling CRDA to update world regulatory domain
+[    4.564825] cfg80211: World regulatory domain updated:
+[    4.570175] cfg80211:   (start_freq - end_freq @ bandwidth), (max_antenna_gain, max_eirp)
+[    4.582283] cfg80211:   (2402000 KHz - 2472000 KHz @ 40000 KHz), (2000 mBi, 0 mBm)
+[    4.606232] cfg80211:   (2457000 KHz - 2482000 KHz @ 40000 KHz), (2000 mBi, 0 mBm)
+[    4.631384] cfg80211:   (2474000 KHz - 2494000 KHz @ 20000 KHz), (2000 mBi, 0 mBm)
+[    4.656083] cfg80211:   (5170000 KHz - 5250000 KHz @ 80000 KHz), (2000 mBi, 0 mBm)
+[    4.682113] hub 1-0:1.0: over-current condition
+[    4.687585] cfg80211:   (5250000 KHz - 5330000 KHz @ 80000 KHz), (2000 mBi, 0 mBm)
+         Starting[    4.710760] cfg80211:   (5490000 KHz - 5730000 KHz @ 160000 KHz), (2000 mBi, 0 mBm)
+ Update UTMP abo[    4.720224] cfg80211:   (5735000 KHz - 5835000 KHz @ 80000 KHz), (2000 mBi, 0 mBm)
+ut System Boot/S[    4.729080] cfg80211:   (57240000 KHz - 63720000 KHz @ 2160000 KHz), (N/A, 0 mBm)
+hutdown...
+[    4.737822] cfg80211: Calling CRDA for country: US
+[    4.745444] cfg80211: Regulatory domain changed to country: US
+[    4.751403] cfg80211:   (start_freq - end_freq @ bandwidth), (max_antenna_gain, max_eirp)
+[    4.764065] cfg80211:   (2402000 KHz - 2472000 KHz @ 40000 KHz), (3000 mBi, 0 mBm)
+[    4.783753] cfg80211:   (5170000 KHz - 5250000 KHz @ 80000 KHz), (1700 mBi, 0 mBm)
+[    4.791504] cfg80211:   (5250000 KHz - 5330000 KHz @ 80000 KHz), (2300 mBi, 0 mBm)
+[    4.799624] cfg80211:   (5735000 KHz - 5835000 KHz @ 80000 KHz), (3000 mBi, 0 mBm)
+[    4.808174] cfg80211:   (57240000 KHz - 63720000 KHz @ 2160000 KHz), (4000 mBi, 0 mBm)
+[[32m  OK  [0m] Started Update UTMP about System Boot/Shutdown.
+[    4.970069] dhd_module_init: in Dongle Host Driver, version 1.579.77.41.7 (r)
+[    4.977450] ======== dhd_wlan_init_plat_data ========
+[    4.982673] dhd_wifi_platform_load: Enter
+[    4.986686] Power-up adapter 'DHD generic adapter'
+[    4.992835] wifi_platform_set_power = 1
+[    4.996662] ======== PULL WL_REG_ON(38) HIGH! ========
+[    5.301980] wifi_platform_bus_enumerate device present 1
+[    5.307278] ======== Card detection to detect SDIO card! Slot.num[0] ========
+[    5.421206] mmc0: queuing unknown CIS tuple 0x80 (2 bytes)
+[    5.428375] mmc0: queuing unknown CIS tuple 0x80 (3 bytes)
+[    5.435519] mmc0: queuing unknown CIS tuple 0x80 (3 bytes)
+[    5.443772] mmc0: queuing unknown CIS tuple 0x80 (7 bytes)
+[    5.452688] mmc0: queuing unknown CIS tuple 0x81 (9 bytes)
+[    5.469924] mmc0: new high speed SDIO card at address 0001
+[    5.508333] bcmsdh_register: register client driver
+[    5.514425] bcmsdh_sdmmc_probe: Enter num=1
+[    5.518707] bcmsdh_sdmmc_probe: Enter num=2
+[    5.523126] bus num (host idx)=0, slot num (rca)=1
+[    5.527902] found adapter info 'DHD generic adapter'
+[    5.533072] sdioh_attach: set sd_f2_blocksize 256
+[    5.537798] sdioh_attach: sd clock rate = 48000000
+[    5.542987] dhdsdio_probe : no mutex held. set lock
+[    5.547963] F1 signature read @0x18000000=0x1591a962
+[    5.555455] F1 signature OK, socitype:0x1 chip:0xa962 rev:0x1 pkg:0x9
+[    5.562835] DHD: dongle ram size is set to 245760(orig 245760) at 0x0
+[    5.569971] dhd_conf_set_chiprev: chip=0xa962, chiprev=1
+[    5.577253] dhd_attach(): thread:dhd_watchdog_thread:7f started
+[    5.583460] dhd_attach(): thread:dhd_dpc:80 started
+[    5.588417] dhd_attach(): thread:dhd_rxf:81 started
+[    5.593477] dhd_deferred_work_init: work queue initialized
+[    5.598999] dhd_bus_set_default_min_res_mask: Unhandled chip id
+[    5.605346] sdioh_cis_read: func_cis_ptr[0]=0x1070
+[    5.618371] Dongle Host Driver, version 1.579.77.41.7 (r)
+[    5.624882] Register interface [wlan0]  MAC: 08:fb:ea:5f:72:1d
+[    5.624882] 
+[    5.632380] dhdsdio_probe : the lock is released.
+[    5.638245] dhd_module_init: Exit err=0
+[    5.689093] g_ether gadget: using random self ethernet address
+[    5.695480] g_ether gadget: using random host ethernet address
+[    5.705743] usb0: MAC ea:78:4d:03:f4:a9
+[    5.719750] usb0: HOST MAC fa:14:42:77:92:7d
+[    5.724385] g_ether gadget: Ethernet Gadget, version: Memorial Day 2008
+[    5.730986] g_ether gadget: g_ether ready
+[[32m  OK  [0m] Started Load Kernel Modules.
+         Mounting Configuration File System...
+         Starting Apply Kernel Variables...
+[[32m  OK  [0m] Mounted Configuration File System.
+[[32m  OK  [0m] Started Apply Kernel Variables.
+[[32m  OK  [0m] Reached target System Initialization.
+[[32m  OK  [0m] Listening on Sound System.
+[[32m  OK  [0m] Listening on D-Bus System Message Bus Socket.
+[[32m  OK  [0m] Listening on Journal Gateway Service Socket.
+[[32m  OK  [0m] Reached target Sockets.
+[[32m  OK  [0m] Reached target Timers.
+[[32m  OK  [0m] Reached target Basic System.
+         Starting Login Service...
+         Starting Persist DHCP settings across reboot - mpandina...
+[[32m  OK  [0m] Started Persist DHCP settings across reboot - mpandina.
+         Starting Run the system services script...
+[[32m  OK  [0m] Started Run the system services script.
+         Starting Run the apps launcher script...
+[[32m  OK  [0m] Started Run the apps launcher script.
+         Starting Run camera setup....
+[[32m  OK  [0m] Started Run camera setup..
+         Starting Sound Service...
+         Starting D-Bus System Message Bus...
+[    6.235109] SYSCLK:SO[74175824]
+[[32m  OK  [0m] Started D-Bus System Message Bus.
+[    6.272411] VIN: OV2732 init(2-lane mipi), sensor ID: 0x2732
+[    6.278538] UBI: attaching mtd7 to ubi1
+[    6.809528] UBI: scanning is finished
+[    6.848937] UBI: attached mtd7 (name "adc", size 78 MiB) to ubi1
+[    6.864105] UBI: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    6.883701] UBI: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    6.890742] UBI: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    6.898021] UBI: good PEBs: 622, bad PEBs: 2, corrupted PEBs: 0
+[    6.904135] UBI: user volume: 1, internal volumes: 1, max. volumes count: 128
+[    6.911325] UBI: max/mean erase counter: 4/2, WL threshold: 4096, image sequence number: 2016197947
+[    6.920747] UBI: available PEBs: 0, total reserved PEBs: 622, PEBs reserved for bad PEB handling: 38
+[    6.930159] UBI: background thread "ubi_bgt1d" started, PID 175
+[    7.015398] UBIFS: background thread "ubifs_bgt1_0" started, PID 177
+[    7.093004] UBIFS: recovery needed
+         Starting Network Manager...
+         Starting Save/Restore Sound Card State...
+         Starting Permit User Sessions...
+[    7.434302] UBIFS: recovery completed
+[    7.438030] UBIFS: mounted UBI device 1, volume 0, name "adc_ubifs"
+[    7.444574] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    7.453927] UBIFS: FS size: 72249344 bytes (68 MiB, 569 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[    7.463774] UBIFS: reserved for root: 0 bytes (0 KiB)
+[    7.468912] UBIFS: media format: w4/r0 (latest is w4/r0), UUID 3A5E985E-BC4C-451C-89FB-BEFA88E44041, small LPT model
+[[32m  OK  [0m] Started Save/Restore Sound Card State.
+[[32m  OK  [0m] Started Permit User Sessions.
+         Starting Serial Getty on ttyS0...
+[[32m  OK  [0m] Started Serial Getty on ttyS0.
+[[32m  OK  [0m] Reached target Login Prompts.
+[[32m  OK  [0m] Started Sound Service.
+[[32m  OK  [0m] Started Login Service.
+         Stopping Serial Getty on ttyS0...
+[[32m  OK  [0m] Stopped Serial Getty on ttyS0.
+[[32m  OK  [0m] Stopped Rescue Shell.
+[    8.472475] input: gpio_keys.5 as /devices/gpio_keys.5/input/input2
+[    8.489896] gpio-keys pir.6: Failed to request GPIO 33, error -16
+[    8.502086] gpio-keys: probe of pir.6 failed with error -16
+[    8.558443] UBI: attaching mtd6 to ubi2
+[    8.585405] UBI: scanning is finished
+[    8.589072] UBI error: ubi_read_volume_table: the layout volume was not found
+[    8.596460] UBI error: ubi_attach_mtd_dev: failed to attach mtd6, error -22
+[[32m  OK  [0m] Started Network Manager.
+[[32m  OK  [0m] Reached target Network.
+         Starting Service to start the NTP daemon...
+         Starting Network Manager Script Dispatcher Service...
+[[1;31mFAILED[0m] Failed to start Service to start the NTP daemon.
+See 'systemctl status run-ntpd.service' for details.
+[[32m  OK  [0m] Reached target Multi-User System.
+[[32m  OK  [0m] Started Network Manager Script Dispatcher Service.
+[   10.926078] dhd_open: Enter 84c6fc00
+[   10.929724] dhd_open : no mutex held. set lock
+[   10.935403] dhd_conf_read_config: Ignore config file /lib/firmware/broadcom/bcm43362/config.txt
+[   10.945279] Final fw_path=/lib/firmware/broadcom/bcm43362/fw_bcm40181a2.bin
+[   10.953604] Final nv_path=/lib/firmware/broadcom/bcm43362/nvram_ap6181.txt
+[   10.960792] Final clm_path=/lib/firmware/broadcom/bcm43362/clm.blob
+[   10.967662] Final conf_path=/lib/firmware/broadcom/bcm43362/config.txt
+[   10.983017] dhd_os_open_image: /lib/firmware/broadcom/bcm43362/fw_bcm40181a2.bin (210282 bytes) open success
+[   11.057456] dhd_os_open_image: /lib/firmware/broadcom/bcm43362/nvram_ap6181.txt (1123 bytes) open success
+[   11.068013] NVRAM version: AP6181_NVRAM_V1.1_01152013
+[   11.073846] dhdsdio_write_vars: Download, Upload and compare of NVRAM succeeded.
+[   11.083959] dhd_bus_init: delay 100ms for BCM43362
+[   11.302985] dhd_bus_init: enable 0x06, ready 0x06 (waited 0us)
+[   11.310573] Disable tdls_auto_op failed. -1
+[   11.315654] dhd_preinit_ioctls: Set tcpack_sup_mode 0
+[   11.321874] dhd_apply_default_clm: Ignore clm file /lib/firmware/broadcom/bcm43362/clm.blob
+[   11.335236] Firmware up: op_mode=0x0005, MAC=08:fb:ea:5f:72:1d
+[   11.354462] dhd_preinit_ioctls Set scancache failed -23
+[   11.364547] dhd_preinit_ioctls buf_key_b4_m4 set failed -23
+[   11.383220] dhd_preinit_ioctls event_msgs_ext not support or version mismatch -23
+[   11.401345] dhd_preinit_ioctls failed -23
+[   11.406364]   Driver: 1.579.77.41.7 (r)
+[   11.406364]   Firmware: wl0: Nov 25 2013 17:54:47 version 5.90.195.89.13 FWID 01-c2d628b1
+[   11.406364]   CLM:  
+[   11.425120] dhd_txglom_enable: enable 0
+[   11.428950] dhd_conf_set_txglom_params: txglom_mode=multi-desc, use_rxchain=0
+[   11.436729] dhd_conf_set_txglom_params: txglomsize=0, deferred_tx_len=0
+[   11.443618] dhd_conf_set_txglom_params: tx_in_rx=1, txinrx_thres=-1, dhd_txminmax=1
+[   11.453530] dhd_conf_set_txglom_params: tx_max_offset=0, txctl_tmo_fix=300
+[   11.460931] dhd_conf_get_disable_proptx: fw_proptx=0, disable_proptx=1
+[   11.470055] dhd_preinit_ioctls wl ampdu_hostreorder failed -23
+[   11.480249] dhd_preinit_ioctls: SensorHub diabled 0
+[   11.486134] dhd_preinit_ioctls failed to set ShubHub disable
+[   11.492381] dhd_ndo_get_version: failed, retcode = -23
+[   11.498011] dhd_wl_ioctl_get_intiovar: get int iovar wnm_bsstrans_resp failed, ERR -23
+[   11.506155] failed to get wnm_bsstrans_resp
+[   11.510767] failed to set WNM capabilities
+[   11.632546] dhd_conf_set_country: set country ALL, revision 0
+[   11.640737] Country code: ALL (ALL/0)
+[   11.647496] Time taken for FW download and F2 ready is: 490 msec
+[   11.658301] CFG80211-ERROR) __wl_update_wiphybands : error reading vhtmode (-23)
+[   11.678160] dhd_open : the lock is released.
+[   11.682694] dhd_open: Exit ret=0

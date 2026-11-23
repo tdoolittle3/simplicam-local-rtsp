@@ -1,0 +1,84 @@
+echo ==LAUNCH==; grep -niE 'rtsp|media_service|sip|enable|load|service' /opt
+/oryx/apps/apps_launcher.acs | head -40
+==LAUNCH==
+19:(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+27:please check oryx/include/services/am_service_impl.h to know the definition
+40:    name = "Image Service",
+43:    enable  = true
+46:    name = "Media Service",
+49:    enable  = true
+52:    name = "Audio Control Service",
+55:    enable  = true
+58:    name = "Video Control Service",
+61:    enable  = true,
+66:    name = "Event Service",
+69:    enable  = true
+72:    name = "Network Control Service",
+75:    enable  = true
+78:    name = "System Service",
+81:    enable  = true,
+84:    name = "User Service",
+88:    enable = false,
+91:    name = "RTSP Service",
+92:    filename ="rtsp_svc",
+94:    enable = false,
+95:    -- DHOLIGAN 013117 - Disable RTSP server
+98:    name = "SIP Service",
+99:    filename ="sip_svc",
+101:    enable = false,
+104:    name = "Playback Service",
+107:    enable = true,
+110:    name = "Video Edit Service",
+113:    enable = false,
+116:    name = "EFM Source Service",
+119:    enable = true,
+/ # echo ==RTSPCFG==; grep -vE '^\s*--|^\s*$' /opt/oryx/apps/rtsp_server.acs | h
+ead -50
+==RTSPCFG==
+ambarella/oryx/services/rtsp_server/rtsp_server.acs
+History:
+  2015-1-20 - [ypchang] created file
+Copyright (c) 2016 Ambarella, Inc.
+This file and its contents ("Software") are protected by intellectual
+property rights including, without limitation, U.S. and/or foreign
+copyrights. This Software is also the confidential and proprietary
+information of Ambarella, Inc. and its licensors. You may not use, reproduce,
+disclose, distribute, modify, or otherwise prepare derivative works of this
+Software or any portion thereof except pursuant to a signed license agreement
+or nondisclosure agreement with Ambarella, Inc. or its authorized affiliates.
+In the absence of such an agreement, you agree to promptly notify and return
+this Software to Ambarella, Inc.
+THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF NON-INFRINGEMENT,
+MERCHANTABILITY, AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL AMBARELLA, INC. OR ITS AFFILIATES BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; COMPUTER FAILURE OR MALFUNCTION; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+_rtsp_server_ = {
+  rtsp_server_name         = "Ambarella Oryx RTSP Server",
+  rtsp_unix_domain_name    = "/run/oryx/rtsp-server.socket",
+  rtsp_server_user_db      = "/etc/webpass.txt",
+  rtsp_retry_interval      = 1000,                 -- Retry interval 1000ms
+  rtsp_server_port         = 554,
+  rtsp_send_retry_count    = 10,
+  rtsp_send_retry_interval = 100,                  -- Send retry interval 100ms
+  rtp_stream_port_base     = 50000,
+  need_auth                = false,
+  use_epoll                = true,
+  max_client_num           = 5,
+  stream                   = {
+    { video = "video0", audio = "aac"  },
+    { video = "video1", audio = "aac"  },
+    { video = "video2", audio = "g726" },
+    { video = "video3", audio = "g711" },
+  },
+}
+return _rtsp_server_
+/ # echo ==WHOCALLS==; grep -rlsE 'apps_launcher|mediaserver' /etc /usr/local/bi
+n /opt 2>/dev/null | head
+==WHOCALLS==

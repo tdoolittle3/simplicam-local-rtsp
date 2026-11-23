@@ -1,0 +1,17 @@
+mount -t proc proc /proc 2>/dev/null; mkdir -p /tmp/d
+mkdir: can't create directory '/tmp/d': Read-only file system
+/ # echo ==MNT==; mount -t ubifs ubi0:data /tmp/d -o ro 2>&1; echo rc=True
+==MNT==
+mount: mounting ubi0:data on /tmp/d failed: No such file or directory
+rc=True
+/ # echo ==LS==; ls /tmp/d
+==LS==
+ls: /tmp/d: No such file or directory
+/ # echo ==APPS==; ls /tmp/d/oryx/apps 2>&1
+==APPS==
+ls: /tmp/d/oryx/apps: No such file or directory
+/ # echo ==GREP==; grep -nE 'RTSP|rtsp_svc|enable|DHOLIGAN' /tmp/d/oryx/apps/app
+s_launcher.acs 2>&1 | head -20
+==GREP==
+grep: /tmp/d/oryx/apps/apps_launcher.acs: No such file or directory
+/ # 

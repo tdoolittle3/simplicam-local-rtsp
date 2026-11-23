@@ -1,0 +1,38 @@
+cat /usr/lib/systemd/system/applicationServices.service
+[Unit]
+Description=Run the apps launcher script
+
+[Service]
+Type=simple
+ExecStart=/opt/simplisafe/camera/bin/applicationServices.sh
+
+[Install]
+WantedBy=multi-user.target
+
+/ # cat /usr/lib/systemd/system/systemServices.service
+[Unit]
+Description=Run the system services script
+
+[Service]
+Type=simple
+ExecStart=/root/systemServices.sh
+
+[Install]
+WantedBy=multi-user.target
+
+/ # cat /usr/lib/systemd/system/cameraAgent.service
+[Unit]
+Description=Run camera setup.
+Requires=applicationServices.service
+Requires=systemServices.service
+After=systemServices.service
+[Service]
+Type=simple
+KillMode=none
+ExecStart=/opt/simplisafe/camera/bin/cameraAgent.sh
+TimeoutSec=infinity
+
+[Install]
+WantedBy=multi-user.target
+
+/ # 

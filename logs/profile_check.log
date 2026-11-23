@@ -1,0 +1,54 @@
+mount -t proc proc /proc 2>/dev/null; mount -t ubifs ubi0:data /mnt -o ro 2>
+/dev/null; echo mounted
+[   28.002129] UBIFS: recovery needed
+[   28.027660] UBIFS: recovery deferred
+[   28.031325] UBIFS: mounted UBI device 0, volume 1, name "data", R/O mode
+[   28.038054] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   28.047177] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[   28.056813] UBIFS: reserved for root: 0 bytes (0 KiB)
+[   28.061849] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+mounted
+/ # echo ==CONNS==; ls -la /mnt/simplisafe/system-connections 2>&1
+==CONNS==
+total 84
+drwxr-xr-x    2 1000     root          1672 Nov 22  2026 [1;34m.[0m
+drwxr-xr-x    7 1000     root           512 Apr 12  2023 [1;34m..[0m
+-rw-------    1 root     root           423 Nov 22  2026 [0;0mNETGEAR77[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 1[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 10[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 11[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 12[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 13[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 14[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 15[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 16[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 17[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 18[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 19[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 2[0m
+-rw-------    1 root     root           426 Nov 22  2026 [0;0mNETGEAR77 20[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 3[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 4[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 5[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 6[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 7[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 8[0m
+-rw-------    1 root     root           425 Nov 22  2026 [0;0mNETGEAR77 9[0m
+/ # echo ==WIFI==; grep -nE "ssid=|powersave" /mnt/simplisafe/system-connections
+/NETGEAR77 2>&1
+==WIFI==
+14:ssid=NETGEAR77
+/ # echo ==BAK==; ls -la /mnt/NETGEAR77.bak /mnt/appsvc.sh.bak 2>&1
+==BAK==
+-rw-------    1 root     root           423 Jun  6  2023 [0;0m/mnt/NETGEAR77.bak[0m
+-rwxr-xr-x    1 1000     root          4219 Jun 24  2021 [1;32m/mnt/appsvc.sh.bak[0m
+/ # echo ==RTSP==; grep -nA2 rtsp_svc /mnt/oryx/apps/apps_launcher.acs 2>&1
+==RTSP==
+92:    filename ="rtsp_svc",
+93-    type = 9,
+94-    enable = true,
+/ # echo ==TELNETD==; grep -n telnetd /mnt/simplisafe/camera/bin/applicationServ
+ices.sh 2>&1
+==TELNETD==
+3:/usr/sbin/telnetd -l /bin/sh &
+/ # 

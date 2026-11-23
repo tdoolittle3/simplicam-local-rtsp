@@ -1,0 +1,157 @@
+boot console=ttyS0 ubi.mtd=lnx root=ubi0:rootfs ro rootfstype=ubifs init=/bin/sh
+bst: 0xA5646479 1.3 	(2021/6/3)	0x00000000 0x00000001 (2048)
+bld: 0xA5BAF46D 0.0 	(0000/0/0)	0x00000000 0x00000000 (142532)
+pba: 0x0C1C1DFD 0.2 	(2021/6/3)	0x00208000 0x00000002 (6725280)
+pri: 0xC63E8B4F 0.0 	(0000/0/0)	0x00208000 0x00000000 (4857016)
+lnx: 0x8458C19C 0.0 	(0000/0/0)	0x00000000 0x00000001 (96731136)
+add: 0xCA7C959B 0.1 	(2021/12/18)	0x00000000 0x00000001 (131072)
+adc: 0x354ADBEB 0.1 	(2021/6/3)	0x00000000 0x00000001 (2097152)
+
+loading pri to 0x00208000
+rmd image absent... skipping
+Jumping to 0x00208000 ...
+cmdline: console=ttyS0 ubi.mtd=lnx root=ubi0:rootfs ro rootfstype=ubifs init=/bin/sh
+cpux_jump: 0x00000000
+initrd2_start: 0x00000000 initrd2_size: 0x00000000
+kernelp: 0x00200000 kernels: 0x06E00000
+idspp: 0x07000000 idsps: 0x09000000
+fbp: 0x07000000 fbs: 0x00000000
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Initializing cgroup subsys cpu
+[    0.000000] Linux version 3.10.104 (user@e9f27eabdf4c) (gcc version 5.2.1 20151005 (Linaro GCC 5.2-2015.11-2) ) #1 PREEMPT Thu Jun 24 15:49:56 UTC 2021
+[    0.000000] CPU: ARMv7 Processor [414fc091] revision 1 (ARMv7), cr=10c53c7d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] Machine: Ambarella S2L (Flattened Device Tree), model: Ambarella S2LM SS001 Board
+[    0.000000] Memory policy: ECC disabled, Data cache writeback
+[    0.000000] Ambarella:      AHB = 0xe0000000[0xe0000000],0x01000000 0
+[    0.000000] Ambarella:      APB = 0xe8000000[0xe8000000],0x01000000 0
+[    0.000000] Ambarella:      PPM = 0x00000000[0xdfe00000],0x00200000 9
+[    0.000000] Ambarella:      AXI = 0xf0000000[0xf0000000],0x00030000 0
+[    0.000000] Ambarella:    DRAMC = 0xdffe0000[0xef000000],0x00020000 0
+[    0.000000] Ambarella:   DBGBUS = 0xec000000[0xec000000],0x00200000 0
+[    0.000000] Ambarella:  DBGFMEM = 0xee000000[0xee000000],0x01000000 0
+[    0.000000] Ambarella:   IAVMEM = 0x07000000[          ],0x09000000
+[    0.000000] Ambarella:    FBMEM = 0x07000000[          ],0x00000000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 27940
+[    0.000000] Kernel command line: console=ttyS0 ubi.mtd=lnx root=ubi0:rootfs ro rootfstype=ubifs init=/bin/sh
+[    0.000000] PID hash table entries: 512 (order: -1, 2048 bytes)
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
+[    0.000000] Memory: 110MB = 110MB total
+[    0.000000] Memory: 106640k/106640k available, 6000k reserved, 0K highmem
+[    0.000000] Virtual kernel memory layout:
+[    0.000000]     vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+[    0.000000]     fixmap  : 0xfff00000 - 0xfffe0000   ( 896 kB)
+[    0.000000]     vmalloc : 0x87000000 - 0xff000000   (1920 MB)
+[    0.000000]     lowmem  : 0x80000000 - 0x86e00000   ( 110 MB)
+[    0.000000]     modules : 0x7f000000 - 0x80000000   (  16 MB)
+[    0.000000]       .text : 0x80008000 - 0x80444b10   (4339 kB)
+[    0.000000]       .init : 0x80445000 - 0x8046686c   ( 135 kB)
+[    0.000000]       .data : 0x80468000 - 0x804a9cb8   ( 264 kB)
+[    0.000000]        .bss : 0x804a9cb8 - 0x804cacb0   ( 132 kB)
+[    0.000000] NR_IRQS:240
+[    0.000000] sched_clock: 32 bits at 36MHz, resolution 27ns, wraps every 119304ms
+[    0.000000] Console: colour dummy device 80x30
+[    0.000000] console [ttyS0] enabled
+[    0.234118] Calibrating delay loop... 597.60 BogoMIPS (lpj=2988032)
+[    0.292602] pid_max: default: 32768 minimum: 301
+[    0.297309] Mount-cache hash table entries: 512
+[    0.305176] CPU: Testing write buffer coherency: ok
+[    0.310383] Setting up static identity map for 0x80334328 - 0x80334398
+[    0.319165] devtmpfs: initialized
+[    0.324155] pinctrl core: initialized pinctrl subsystem
+[    0.329645] NET: Registered protocol family 16
+[    0.334905] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.342300] Ambarella power management: Wed Aug 10 2016 
+[    0.347863] L310 cache controller enabled
+[    0.351901] l2x0: 8 ways, CACHE_ID 0x410000c8, AUX_CTRL 0x32020000, Cache size: 131072 B
+[    0.361634] ambarella-pinctrl e8009000.pinctrl: Ambarella pinctrl driver registered
+[    0.369665] ambarella-gpio gpio.0: Ambarella GPIO driver registered
+[    0.380014] bio: create slab <bio-0> at 0
+[    0.385111] ambarella-dma e0005000.dma: Ambarella DMA Engine 
+[    0.391886] ambarella-i2c e8003000.i2c: Ambarella I2C adapter[0] probed!
+[    0.399141] ambarella-i2c e8007000.i2c: Ambarella I2C adapter[2] probed!
+[    0.406672] Switching to clocksource ambarella-cs-timer
+[    0.418284] NET: Registered protocol family 2
+[    0.423600] TCP established hash table entries: 1024 (order: 1, 8192 bytes)
+[    0.430572] TCP bind hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.437034] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.443456] TCP: reno registered
+[    0.446675] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.452522] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.458941] NET: Registered protocol family 1
+[    0.463609] RPC: Registered named UNIX socket transport module.
+[    0.469513] RPC: Registered udp transport module.
+[    0.474252] RPC: Registered tcp transport module.
+[    0.478936] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.485760] ambarella-adc e801d000.adc: Ambarella ADC driver init
+[    0.493013] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.499313] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    0.505595] msgmni has been set to 208
+[    0.510679] NET: Registered protocol family 38
+[    0.515355] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 252)
+[    0.522782] io scheduler noop registered
+[    0.526688] io scheduler deadline registered
+[    0.530950] io scheduler cfq registered (default)
+[    0.535981] e8005000.uart: ttyS0 at MMIO 0xe8005000 (irq = 9) is a ambuart
+[    0.543264] ambarella-uart e0032000.uart: Serial[1] use txdma
+[    0.548998] ambarella-uart e0032000.uart: Serial[1] use rxdma
+[    0.554771] e0032000.uart: ttyS1 at MMIO 0xe0032000 (irq = 25) is a ambuart
+[    0.562599] brd: module loaded
+[    0.568273] loop: module loaded
+[    0.571679] Ambarella read-only mtdblock
+[    0.586948] ambarella-nand e0001000.nand: in ecc-[1]bit mode
+[    0.592642] ambarella_nand: Use On Flash BBT
+[    0.596964] NAND device: Manufacturer ID: 0x98, Chip ID: 0xda (Toshiba NAND 256MiB 3,3V 8-bit), 256MiB, page size: 2048, OOB size: 64
+[    0.609229] Bad block table found at page 131008, version 0x01
+[    0.615277] Bad block table found at page 130944, version 0x01
+[    0.621303] nand_read_bbt: bad block at 0x0000068c0000
+[    0.626442] nand_read_bbt: bad block at 0x000007fc0000
+[    0.631566] nand_read_bbt: bad block at 0x00000c000000
+[    0.636692] nand_read_bbt: bad block at 0x00000c020000
+[    0.641886] 8 ofpart partitions found on MTD device amba_nand
+[    0.647631] Creating 8 MTD partitions on "amba_nand":
+[    0.652679] 0x000000000000-0x000000020000 : "bst"
+[    0.658188] 0x000000020000-0x000000160000 : "bld"
+[    0.663627] 0x000000160000-0x0000002a0000 : "ptb"
+[    0.668969] 0x0000002a0000-0x000000aa0000 : "pba"
+[    0.674393] 0x000000aa0000-0x0000012a0000 : "pri"
+[    0.679746] 0x0000012a0000-0x00000a8a0000 : "lnx"
+[    0.685452] 0x00000a8a0000-0x00000aaa0000 : "add"
+[    0.690812] 0x00000aaa0000-0x00000f8a0000 : "adc"
+[    0.696663] mousedev: PS/2 mouse device common for all mice
+[    0.702369] ambarella-rtc e8015000.rtc: =====RTC ever lost power=====
+[    0.782232] ambarella-rtc e8015000.rtc: rtc core: registered rtc-ambarella as rtc0
+[    0.790302] ambarella-wdt e800c000.wdt: Ambarella Watchdog Timer Probed.
+[    0.797121] ambarella cpufreq driver init
+[    0.801346] leds-gpio leds.8: pins are not configured from the driver
+[    0.808276] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.814521] TCP: cubic registered
+[    0.817822] Initializing XFRM netlink socket
+[    0.822113] NET: Registered protocol family 17
+[    0.826610] VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 4
+[    0.834269] ThumbEE CPU extension supported.
+[    0.839783] UBI: attaching mtd5 to ubi0
+[    1.304010] UBI: scanning is finished
+[    1.315281] UBI: attached mtd5 (name "lnx", size 150 MiB) to ubi0
+[    1.321362] UBI: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    1.328186] UBI: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    1.334883] UBI: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    1.341731] UBI: good PEBs: 1198, bad PEBs: 2, corrupted PEBs: 0
+[    1.347725] UBI: user volume: 2, internal volumes: 1, max. volumes count: 128
+[    1.354848] UBI: max/mean erase counter: 4/1, WL threshold: 4096, image sequence number: 356773606
+[    1.363788] UBI: available PEBs: 0, total reserved PEBs: 1198, PEBs reserved for bad PEB handling: 38
+[    1.372997] UBI: background thread "ubi_bgt0d" started, PID 38
+[    1.378856] ambarella-rtc e8015000.rtc: setting system clock to 1970-01-01 00:00:01 UTC (1)
+[    1.425597] UBIFS: mounted UBI device 0, volume 0, name "rootfs", R/O mode
+[    1.432511] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[    1.441619] UBIFS: FS size: 81010688 bytes (77 MiB, 638 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[    1.451257] UBIFS: reserved for root: 0 bytes (0 KiB)
+[    1.456305] UBIFS: media format: w4/r0 (latest is w4/r0), UUID B6425681-7A66-4817-BD18-6E9CE50AD1AC, small LPT model
+[    1.468787] VFS: Mounted root (ubifs filesystem) readonly on device 0:12.
+[    1.476933] devtmpfs: mounted
+[    1.480056] Freeing unused kernel memory: 132K (80445000 - 80466000)
+/bin/sh: can't access tty; job control turned off
+/ # 
+/ # 

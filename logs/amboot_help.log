@@ -1,0 +1,8 @@
+help
+The following commands are supported:
+r32	w32	boot	erase	
+help	reboot	setenv	show	
+memtest	fdt	nand	usbdl	
+gpio	
+Use 'help' to get help on a specific command
+amboot> 

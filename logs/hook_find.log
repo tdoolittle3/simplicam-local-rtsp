@@ -1,0 +1,6 @@
+echo ==FINDUNIT==; grep -rlsE "apps launcher script|camera setup|system serv
+ices script" /etc /lib /usr /mnt 2>/dev/null
+==FINDUNIT==
+echo ==EXECS==; grep -rhsE "ExecStart=" /etc/systemd/system /lib/systemd/system 2>/dev/null | sort -u | grep -vE "systemd|dbus-daemon|getty" | head -50
+echo ==CAMETC==; ls -la /mnt/simplisafe/camera/etc | head -40
+echo ==DISPATCH==; ls -la /etc/NetworkManager/dispatcher.d 2>&1; readlink -f /etc/NetworkManager/dispatcher.d 2>&1

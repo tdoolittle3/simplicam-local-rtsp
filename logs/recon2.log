@@ -1,0 +1,31 @@
+echo ==WANTS==; ls /etc/systemd/system/multi-user.target.wants/
+==WANTS==
+[1;36mNetworkManager.service[0m  [1;36mremote-fs.target[0m
+/ # echo ==EXEC==; grep -rhE 'ExecStart|Description' /lib/systemd/system 2>/dev/
+null | grep -iE 'launch|camera|media|rtsp|oryx|app' 
+==EXEC==
+/ # echo ==ORYX==; ls /opt/oryx; echo --apps--; ls /opt/oryx/apps; echo --conf--
+; ls /opt/oryx/conf 2>/dev/null
+==ORYX==
+[1;34mapps[0m    [1;34mevent[0m   [1;34mimage[0m   [1;34msensor[0m  [1;34mstream[0m  [1;34mvideo[0m
+--apps--
+[0;0mapps_launcher.acs[0m  [0;0mmedia_service.acs[0m  [0;0mrtsp_server.acs[0m    [0;0msip_ua_server.acs[0m
+--conf--
+/ # echo ==RTSPACS==; file /opt/oryx/apps/rtsp_server.acs 2>/dev/null; head -c 6
+00 /opt/oryx/apps/rtsp_server.acs
+==RTSPACS==
+--[[
+ambarella/oryx/services/rtsp_server/rtsp_server.acs
+
+History:
+  2015-1-20 - [ypchang] created file
+
+Copyright (c) 2016 Ambarella, Inc.
+
+This file and its contents ("Software") are protected by intellectual
+property rights including, without limitation, U.S. and/or foreign
+copyrights. This Software is also the confidential and proprietary
+information of Ambarella, Inc. and its licensors. You may not use, reproduce,
+disclose, distribute, modify, or otherwise prepare derivative works of this
+Software or any portion thereof except pursuant to a signed license agreement
+or nondisclosure agreem/ # 

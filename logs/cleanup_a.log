@@ -1,0 +1,20 @@
+umount /mnt 2>&1; mount -t ubifs ubi0:data /mnt 2>/dev/null || mount -t ubif
+s ubi0_1 /mnt; echo rw_mounted
+[  251.951333] UBIFS: un-mount UBI device 0, volume 1
+[  251.962848] UBIFS: background thread "ubifs_bgt0_1" started, PID 52
+[  251.992984] UBIFS: recovery needed
+[  252.081540] UBIFS: recovery completed
+[  252.085407] UBIFS: mounted UBI device 0, volume 1, name "data"
+[  252.091279] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  252.100415] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  252.110055] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  252.115103] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+rw_mounted
+/ # echo ==DUPS_MATCHED==; ls -1 "/mnt/simplisafe/system-connections/NETGEAR77 "
+* | wc -l
+==DUPS_MATCHED==
+20
+/ # echo ==ORIG_PRESENT==; ls -la /mnt/simplisafe/system-connections/NETGEAR77
+==ORIG_PRESENT==
+-rw-------    1 root     root           423 Nov 22  2026 [0;0m/mnt/simplisafe/system-connections/NETGEAR77[0m
+/ # 

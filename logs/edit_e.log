@@ -1,0 +1,20 @@
+cp /mnt/oryx/apps/apps_launcher.acs.new /mnt/oryx/apps/apps_launcher.acs && 
+echo copy_ok || echo copy_FAIL
+copy_ok
+/ # rm -f /mnt/oryx/apps/apps_launcher.acs.new; sync; echo synced
+synced
+/ # echo ==FINAL==; grep -nA3 rtsp_svc /mnt/oryx/apps/apps_launcher.acs
+==FINAL==
+92:    filename ="rtsp_svc",
+93-    type = 9,
+94-    enable = true,
+95-    -- DHOLIGAN 013117 - Disable RTSP server
+/ # echo ==FILES==; ls -l /mnt/oryx/apps/apps_launcher.acs*
+==FILES==
+-rw-r--r--    1 root     root          3385 Jan  1 00:09 [0;0m/mnt/oryx/apps/apps_launcher.acs[0m
+-rw-r--r--    1 1000     root          3386 Jun 24  2021 [0;0m/mnt/oryx/apps/apps_launcher.acs.bak[0m
+/ # sync; umount /mnt && echo umount_ok || echo umount_FAIL; sync
+[  611.787935] UBIFS: un-mount UBI device 0, volume 1
+[  611.792816] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 

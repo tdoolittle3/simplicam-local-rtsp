@@ -1,0 +1,10 @@
+echo SYNC_OK
+ls /lib/systemd/system | grep -iE "app|camera|media|launch|rtsp|oryx|ss_|simpli" 2>/dev/null
+grep -rhs ExecStart /lib/systemd/system 2>/dev/null | grep -iE "opt|local|\.sh" | head -40
+/usr/lib/systemd/system/rescue.target.wants/systemServices.service
+/usr/lib/systemd/system/multi-user.target.wants/systemServices.service
+/usr/lib/systemd/system/multi-user.target.wants/applicationServices.service
+/usr/lib/systemd/system/multi-user.target.wants/cameraAgent.service
+/usr/lib/systemd/system/systemServices.service
+/usr/lib/systemd/system/applicationServices.service
+/usr/lib/systemd/system/cameraAgent.service

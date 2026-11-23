@@ -1,0 +1,8 @@
+# Camera-side files must keep LF line endings (busybox sh breaks on CRLF)
+*.sh    text eol=lf
+*.acs   text eol=lf
+*.diff  text eol=lf
+camera-files/** text eol=lf
+
+*.jpg   binary
+*.log   text

@@ -1,0 +1,28 @@
+mount -t proc proc /proc 2>/dev/null; echo proc_ok
+proc_ok
+/ # echo ==RWTEST==; mount -o remount,rw / 2>&1; touch /rwtest 2>&1 && echo ROOT
+FS_WRITABLE && rm -f /rwtest || echo ROOTFS_RO; mount -o remount,ro / 2>/dev/nul
+l; echo done
+==RWTEST==
+[   68.933947] UBIFS: background thread "ubifs_bgt0_0" started, PID 41
+touch: /rwtest: No space left on device
+ROOTFS_RO
+[   68.980884] UBIFS: background thread "ubifs_bgt0_0" stops
+done
+/ # echo ==DATA==; mount -t ubifs ubi0:data /mnt -o ro 2>/dev/null; echo --simpl
+isafe--; ls /mnt/simplisafe
+==DATA==
+[   74.718818] UBIFS: recovery needed
+[   74.753419] UBIFS: recovery deferred
+[   74.757085] UBIFS: mounted UBI device 0, volume 1, name "data", R/O mode
+[   74.763809] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   74.772935] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[   74.782570] UBIFS: reserved for root: 0 bytes (0 KiB)
+[   74.787606] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+--simplisafe--
+[1;34mNetworkManager[0m      [1;34mcirrent[0m             [1;34msystem-connections[0m
+[1;34mcamera[0m              [1;34mcoredump[0m
+/ # echo ==UNITS==; grep -rlsE "apps launcher|system services|camera setup" /etc
+/systemd /lib/systemd 2>/dev/null
+==UNITS==
+/ # 

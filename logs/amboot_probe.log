@@ -1,0 +1,35 @@
+help boot
+Help for 'boot':
+boot <param>
+Load images from flash to memory and boot
+amboot> help setenv
+Help for 'setenv':
+setenv [param] [val]
+sn        - Serial number
+auto_boot - Automatic boot
+boot_opt  - boot option for bios
+splash_id - splash logo id
+[eth|wifi|usb] [0|1] [mac|ip|mask|gw]
+	 - [device] [instances] [mac addr|IP addr|network mask|gateway]
+auto_dl   - Automatically try to boot over network
+tftpd     - TFTP server address
+pri_addr  - RTOS download address
+pri_file  - RTOS file name
+pri_comp  - RTOS compressed?
+rmd_addr  - Ramdisk download address
+rmd_file  - Ramdisk file name
+rmd_comp  - Ramdisk compressed?
+dsp_addr  - DSP download address
+dsp_file  - DSP file name
+dsp_comp  - DSP compressed?
+amboot> show
+requires an argument!
+Help for 'show':
+
+show ptb       - flash partition table
+show poc       - power on config
+show netboot   - netboot parameters
+show wifi      - show wifi infomations
+show usb_eth   - show usb ethernet infomations
+Display various system properties
+amboot> 

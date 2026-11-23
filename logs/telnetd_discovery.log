@@ -1,0 +1,34 @@
+mount -t proc proc /proc 2>/dev/null; echo ==TELNETD==; busybox telnetd --he
+lp 2>&1 | head -3; echo --applet--; busybox --list 2>/dev/null | grep -iE "telne
+td|dropbear|inetd|nc$"
+==TELNETD==
+BusyBox v1.24.1 (2016-05-24 22:09:05 CST) multi-call binary.
+
+Usage: telnetd [OPTIONS]
+--applet--
+fsync
+inetd
+nc
+sync
+telnetd
+/ # echo ==DROPBEAR==; which dropbear sshd telnetd 2>&1
+==DROPBEAR==
+/usr/sbin/sshd
+/usr/sbin/telnetd
+/ # mount -t ubifs ubi0:data /mnt -o ro 2>/dev/null; echo ==SSCAM==; ls -la /mnt
+/simplisafe/camera
+[   38.096106] UBIFS: mounted UBI device 0, volume 1, name "data", R/O mode
+[   38.102832] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   38.111957] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[   38.121580] UBIFS: reserved for root: 0 bytes (0 KiB)
+[   38.126633] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+==SSCAM==
+total 0
+drwxr-xr-x    4 1000     root           288 Jun 24  2021 [1;34m.[0m
+drwxr-xr-x    7 1000     root           512 Apr 12  2023 [1;34m..[0m
+drwxr-xr-x    2 1000     root          1184 Jun 24  2021 [1;34mbin[0m
+drwxr-xr-x    2 1000     root          1920 Apr 12  2023 [1;34metc[0m
+/ # echo ==UNITS-REF==; grep -rlsE "simplisafe|apps_launcher|camera" /etc/system
+d /lib/systemd 2>/dev/null
+==UNITS-REF==
+/ # 

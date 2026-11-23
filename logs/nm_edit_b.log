@@ -1,0 +1,14 @@
+cat /mnt/nm.tmp > /mnt/simplisafe/system-connections/NETGEAR77 && echo wrote
+_ok || echo wrote_FAIL; rm -f /mnt/nm.tmp
+wrote_ok
+/ # echo ==FINAL==; ls -l /mnt/simplisafe/system-connections/NETGEAR77; grep -nE
+ "^\[wifi\]|powersave" /mnt/simplisafe/system-connections/NETGEAR77
+==FINAL==
+-rw-------    1 root     root           435 Jan  1 00:04 [0;0m/mnt/simplisafe/system-connections/NETGEAR77[0m
+8:[wifi]
+9:powersave=2
+/ # sync; umount /mnt && echo umount_ok || echo umount_FAIL; sync
+[  259.455923] UBIFS: un-mount UBI device 0, volume 1
+[  259.460717] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 

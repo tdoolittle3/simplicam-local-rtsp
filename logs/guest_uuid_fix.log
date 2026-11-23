@@ -1,0 +1,30 @@
+mount -t ubifs ubi0:data /mnt 2>/dev/null || mount -t ubifs ubi0_1 /mnt; ech
+o rw
+[  530.847769] UBIFS: background thread "ubifs_bgt0_1" started, PID 65
+[  530.904831] UBIFS: mounted UBI device 0, volume 1, name "data"
+[  530.910657] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  530.919807] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  530.929447] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  530.934496] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+rw
+/ # U=$(uuidgen 2>/dev/null); if [ -z "$U" ]; then U=7f3e9b21-4c6a-4d8e-9a1b-2c5
+d8e4f0a93; fi; sed -i -e "s/^uuid=.*/uuid=$U/" /mnt/simplisafe/system-connection
+s/NETGEAR-Guest; echo UUID_SET
+UUID_SET
+/ # echo ==FINAL==; grep -nE '^id=|^ssid=|^uuid=|key-mgmt|powersave|^psk=' /mnt/
+simplisafe/system-connections/NETGEAR-Guest | sed 's/psk=.*/psk=<redacted>/'; ec
+ho ==PERMS==; ls -l /mnt/simplisafe/system-connections/NETGEAR-Guest
+==FINAL==
+2:id=NETGEAR-Guest
+3:uuid=e4f17a6f-a7af-4be9-8667-c745267c7925
+9:powersave=2
+15:ssid=NETGEAR-Guest
+20:key-mgmt=wpa-psk
+23:psk=<redacted>
+==PERMS==
+-rw-------    1 root     root           444 Jan  1 00:08 [0;0m/mnt/simplisafe/system-connections/NETGEAR-Guest[0m
+/ # sync; umount /mnt && echo umount_ok; sync
+[  549.457130] UBIFS: un-mount UBI device 0, volume 1
+[  549.461923] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 

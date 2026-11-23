@@ -1,0 +1,29 @@
+umount /mnt 2>&1; mount -t ubifs ubi0:data /mnt 2>/dev/null || mount -t ubif
+s ubi0_1 /mnt; echo rw_mounted
+[  210.191473] UBIFS: un-mount UBI device 0, volume 1
+[  210.203199] UBIFS: background thread "ubifs_bgt0_1" started, PID 53
+[  210.233211] UBIFS: recovery needed
+[  210.321998] UBIFS: recovery completed
+[  210.325830] UBIFS: mounted UBI device 0, volume 1, name "data"
+[  210.331702] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  210.340849] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  210.350491] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  210.355540] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+rw_mounted
+/ # cp -p /mnt/simplisafe/system-connections/NETGEAR77 /mnt/NETGEAR77.bak && ech
+o backup_ok || echo backup_FAIL
+backup_ok
+/ # awk '{print} /^\[wifi\]$/{print "powersave=2"}' /mnt/simplisafe/system-conne
+ctions/NETGEAR77 > /mnt/nm.tmp
+/ # echo ==TMP_WIFI_SECTION==; grep -nE "^\[|powersave|mode=|ssid=" /mnt/nm.tmp
+==TMP_WIFI_SECTION==
+1:[connection]
+8:[wifi]
+9:powersave=2
+13:mode=infrastructure
+15:ssid=NETGEAR77
+17:[wifi-security]
+25:[ipv4]
+29:[ipv6]
+30:addr-gen-mode=stable-privacy
+/ # 

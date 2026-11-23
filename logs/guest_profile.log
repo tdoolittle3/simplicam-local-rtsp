@@ -1,0 +1,43 @@
+umount /mnt 2>&1; mount -t ubifs ubi0:data /mnt 2>/dev/null || mount -t ubif
+s ubi0_1 /mnt; echo rw_mounted
+[  459.897980] UBIFS: un-mount UBI device 0, volume 1
+[  459.909270] UBIFS: background thread "ubifs_bgt0_1" started, PID 52
+[  459.939229] UBIFS: recovery needed
+[  460.016227] UBIFS: recovery completed
+[  460.020058] UBIFS: mounted UBI device 0, volume 1, name "data"
+[  460.025963] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  460.035095] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  460.044731] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  460.049767] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+rw_mounted
+/ # cp /mnt/simplisafe/system-connections/NETGEAR77 /mnt/simplisafe/system-conne
+ctions/NETGEAR-Guest && echo cp_ok
+cp_ok
+/ # sed -i -e 's/^id=.*/id=NETGEAR-Guest/' -e 's/^ssid=.*/ssid=NETGEAR-Guest/' -
+e 's/^psk=.*/psk=<redacted>/' /mnt/simplisafe/system-connections/NETGEAR-Gues
+t; U=$(cat /proc/sys/kernel/random/uuid); sed -i -e "s/^uuid=.*/uuid=$U/" /mnt/s
+implisafe/system-connections/NETGEAR-Guest; echo sed_done
+cat: can't open '/proc/sys/kernel/random/uuid': No such file or directory
+sed_done
+/ # mv /mnt/simplisafe/system-connections/NETGEAR77 /mnt/NETGEAR77.disabled && e
+cho moved_out
+moved_out
+/ # echo ==LS==; ls /mnt/simplisafe/system-connections/; echo ==GUEST==; grep -n
+E '^id=|^ssid=|key-mgmt|powersave|^uuid=' /mnt/simplisafe/system-connections/NET
+GEAR-Guest; echo psk_present:; grep -c '^psk=' /mnt/simplisafe/system-connection
+s/NETGEAR-Guest
+==LS==
+[0;0mNETGEAR-Guest[0m
+==GUEST==
+2:id=NETGEAR-Guest
+3:uuid=
+9:powersave=2
+15:ssid=NETGEAR-Guest
+20:key-mgmt=wpa-psk
+psk_present:
+1
+/ # sync; umount /mnt && echo umount_ok; sync
+[  490.227307] UBIFS: un-mount UBI device 0, volume 1
+[  490.232187] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 

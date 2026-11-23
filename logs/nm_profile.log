@@ -1,0 +1,27 @@
+echo ==NMLINK==; ls -ld /etc/NetworkManager/system-connections 2>&1; readlin
+k -f /etc/NetworkManager/system-connections 2>&1
+==NMLINK==
+lrwxrwxrwx    1 root     root            34 Jun 24  2021 [1;36m/etc/NetworkManager/system-connections[0m -> [1;34m/opt/simplisafe/system-connections[0m
+/opt/simplisafe/system-connections
+/ # echo ==CONNS==; ls -la /mnt/simplisafe/system-connections
+==CONNS==
+total 4
+drwxr-xr-x    2 1000     root           232 Jun  6  2023 [1;34m.[0m
+drwxr-xr-x    7 1000     root           512 Apr 12  2023 [1;34m..[0m
+-rw-------    1 root     root           423 Jun  6  2023 [0;0mNETGEAR77[0m
+/ # echo ==PROFILE==; for f in /mnt/simplisafe/system-connections/*; do echo "==
+ $f =="; grep -nE "^\[|^id=|^ssid=|powersave|^mode=|^band=|^bssid=|^method=" "$f
+"; done
+==PROFILE==
+== /mnt/simplisafe/system-connections/NETGEAR77 ==
+1:[connection]
+2:id=NETGEAR77
+8:[wifi]
+12:mode=infrastructure
+14:ssid=NETGEAR77
+16:[wifi-security]
+24:[ipv4]
+26:method=auto
+28:[ipv6]
+31:method=auto
+/ # 

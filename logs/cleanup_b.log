@@ -1,0 +1,26 @@
+rm "/mnt/simplisafe/system-connections/NETGEAR77 "* && echo deleted_ok || ec
+ho del_FAIL
+deleted_ok
+/ # echo ==REMAIN==; ls -1 /mnt/simplisafe/system-connections/; echo --count--; 
+ls -1 /mnt/simplisafe/system-connections/ | wc -l
+==REMAIN==
+[0;0mNETGEAR77[0m
+--count--
+1
+/ # awk '{print} /^\[wifi\]$/{print "powersave=2"}' /mnt/simplisafe/system-conne
+ctions/NETGEAR77 > /mnt/nm.tmp
+/ # cat /mnt/nm.tmp > /mnt/simplisafe/system-connections/NETGEAR77 && echo ps_ok
+; rm -f /mnt/nm.tmp
+ps_ok
+/ # echo ==VERIFY==; grep -nE "^\[wifi\]|powersave|ssid=" /mnt/simplisafe/system
+-connections/NETGEAR77; ls -l /mnt/simplisafe/system-connections/NETGEAR77
+==VERIFY==
+8:[wifi]
+9:powersave=2
+15:ssid=NETGEAR77
+-rw-------    1 root     root           435 Jan  1 00:04 [0;0m/mnt/simplisafe/system-connections/NETGEAR77[0m
+/ # sync; umount /mnt && echo umount_ok; sync
+[  309.115410] UBIFS: un-mount UBI device 0, volume 1
+[  309.120204] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 

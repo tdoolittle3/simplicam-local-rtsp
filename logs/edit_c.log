@@ -1,0 +1,36 @@
+mount -t ubifs ubi0:data /mnt -o ro 2>/dev/null || mount -t ubifs ubi0_1 /mn
+t -o ro 2>&1; echo mounted
+[  464.645691] UBIFS: recovery needed
+[  464.677660] UBIFS: recovery deferred
+[  464.681332] UBIFS: mounted UBI device 0, volume 1, name "data", R/O mode
+[  464.688055] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  464.697179] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  464.706816] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  464.711851] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+mounted
+/ # echo ==RES==; ls /mnt
+==RES==
+[0;0mempty[0m       [1;34mmptool[0m      [1;34moryx[0m        [1;34msimplisafe[0m
+/ # echo ==APPS==; ls /mnt/oryx/apps 2>&1
+==APPS==
+[0;0mapps_launcher.acs[0m  [0;0mmedia_service.acs[0m  [0;0mrtsp_server.acs[0m    [0;0msip_ua_server.acs[0m
+/ # echo ==GREP==; grep -nE "RTSP|rtsp_svc|enable|DHOLIGAN" /mnt/oryx/apps/apps_
+launcher.acs 2>&1 | head -20
+==GREP==
+43:    enable  = true
+49:    enable  = true
+55:    enable  = true
+61:    enable  = true,
+69:    enable  = true
+75:    enable  = true
+81:    enable  = true,
+88:    enable = false,
+91:    name = "RTSP Service",
+92:    filename ="rtsp_svc",
+94:    enable = false,
+95:    -- DHOLIGAN 013117 - Disable RTSP server
+101:    enable = false,
+107:    enable = true,
+113:    enable = false,
+119:    enable = true,
+/ # 

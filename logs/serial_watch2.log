@@ -1,0 +1,4 @@
+[  583.851179] Connecting with 10:0c:6b:77:d3:b3 ssid "NETGEAR77", len (9) channel=6
+[  583.851179] 
+[  584.201777] connect failed event=0 e->status 1 e->reason 0 
+[  584.215425] CFG80211-ERROR) wl_bss_connect_done : Report connect result - connection failed

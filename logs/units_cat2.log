@@ -1,0 +1,3 @@
+echo R1; cat /usr/lib/systemd/system/applicationServices.service
+echo R2; cat /usr/lib/systemd/system/cameraAgent.service
+echo R3; cat /usr/lib/systemd/system/systemServices.service

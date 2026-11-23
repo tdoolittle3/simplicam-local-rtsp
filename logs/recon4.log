@@ -1,0 +1,15 @@
+echo ==MOUNTS==; cat /proc/mounts
+==MOUNTS==
+cat: can't open '/proc/mounts': No such file or directory
+/ # echo ==ISLINK==; ls -l /opt; echo ---; ls -l /opt/oryx/apps/apps_launcher.ac
+s; readlink -f /opt/oryx/apps/apps_launcher.acs
+==ISLINK==
+total 0
+-rw-r--r--    1 root     root             0 Jun 24  2021 [0;0mempty[0m
+drwxr-xr-x    2 root     root           160 Jun 24  2021 [1;34mmptool[0m
+drwxr-xr-x    8 root     root           544 Jun 24  2021 [1;34moryx[0m
+drwxr-xr-x    6 root     root           440 Jun 24  2021 [1;34msimplisafe[0m
+---
+-rw-r--r--    1 root     root          3386 Jun 24  2021 [0;0m/opt/oryx/apps/apps_launcher.acs[0m
+/opt/oryx/apps/apps_launcher.acs
+/ # 

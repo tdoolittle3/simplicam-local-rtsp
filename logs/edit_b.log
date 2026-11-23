@@ -1,0 +1,21 @@
+echo ==UBIDEV==; ls -l /dev/ubi*
+==UBIDEV==
+crw-------    1 root     root      251,   0 Jan  1 00:00 [1;35m/dev/ubi0[0m
+crw-------    1 root     root      251,   1 Jan  1 00:00 [1;35m/dev/ubi0_0[0m
+crw-------    1 root     root      251,   2 Jan  1 00:00 [1;35m/dev/ubi0_1[0m
+crw-------    1 root     root       10,  60 Jan  1 00:00 [1;35m/dev/ubi_ctrl[0m
+/ # echo ==NAMES==; for v in /sys/class/ubi/ubi0_*/name; do echo -n "$v: "; cat 
+$v; done 2>/dev/null
+==NAMES==
+/sys/class/ubi/ubi0_*/name: / # echo ==MNTDIR==; ls -la /mnt; echo --mounts--; cat /proc/mounts 2>/dev/null
+==MNTDIR==
+total 0
+drwxr-xr-x    2 root     root           224 Jun 24  2021 [1;34m.[0m
+drwxr-xr-x   18 root     root          1248 Jun 24  2021 [1;34m..[0m
+-rw-r--r--    1 root     root             0 Jun 24  2021 [0;0mempty[0m
+--mounts--
+rootfs / rootfs rw 0 0
+ubi0:rootfs / ubifs ro,relatime 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=53320k,nr_inodes=13330,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+/ # 

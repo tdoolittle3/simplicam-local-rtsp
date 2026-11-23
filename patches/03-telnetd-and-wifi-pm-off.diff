@@ -1,0 +1,10 @@
+--- /opt/appsvc.sh.bak
++++ /opt/simplisafe/camera/bin/applicationServices.sh
+@@ -1,5 +1,7 @@
+ #!/bin/sh
+ set +e
++/usr/sbin/telnetd -l /bin/sh &
++( while true; do /usr/sbin/wl PM 0 >/dev/null 2>&1; /bin/sleep 30; done ) &  # keep Wi-Fi power-save off
+ # export AM_ORYX_LOG_LEVEL=6
+ # export AM_ORYX_LOG_TARGET=file:/var/log/oryx
+ /sbin/modprobe ov2732_mipi

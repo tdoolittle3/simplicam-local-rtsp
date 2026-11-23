@@ -1,0 +1,13 @@
+--- /opt/oryx/stream/filter/filter-direct-muxer.acs.bak
++++ /opt/oryx/stream/filter/filter-direct-muxer.acs
+@@ -42,8 +42,8 @@
+   --media_type = {"rtp", "jpeg-event0"},
+   --media_type = {"rtp", "jpeg", "jpeg-event0"},
+   -- DHOLIGAN 011817 Part of the ASD patches, enable export server
+-  media_type = {"export"},        -- Enable EXPORT plugin only
+-  --media_type = {"rtp", "export"}, -- Enable both RTP and EXPORT
++  --media_type = {"export"},        -- Enable EXPORT plugin only
++  media_type = {"rtp", "export"}, -- Enable both RTP and EXPORT
+ }
+ 
+ return _direct_muxer_

@@ -1,0 +1,239 @@
+id; uname -a
+uid=0(root) gid=0(root)
+Linux Ambarella 3.10.104 #1 PREEMPT Thu Jun 24 15:49:56 UTC 2021 armv7l Flexible Linux
+/ # echo ==BINS==; ls /usr/local/bin 2>/dev/null; echo --ulb--; ls /usr/bin 2>/d
+ev/null
+==BINS==
+[1;32madd_partition.sh[0m             [1;32ms2atb.sh[0m
+[1;32mamba_debug[0m                   [1;32ms2atbtest.sh[0m
+[1;32maoss.sh[0m                      [1;32ms2lm_hdmi.sh[0m
+[1;32marm_chide[0m                    [1;32msd_speed.sh[0m
+[1;32mawb_calibration.sh[0m           [1;32mshmoo.sh[0m
+[1;32mbad_pixel_calibration.sh[0m     [1;32msta_action.sh[0m
+[1;32mbc_init.sh[0m                   [1;32mstop-all-svc.sh[0m
+[1;32mbigrx.sh[0m                     [1;32mswitch_encode_test[0m
+[1;32mbitmap_merger[0m                [1;32msys_scan.sh[0m
+[1;32mblock_dump.sh[0m                [1;32mtest_bsreader[0m
+[1;32mcali_awb[0m                     [1;32mtest_cypher[0m
+[1;32mcali_bad_pixel[0m               [1;32mtest_decode[0m
+[1;32mcali_fisheye_center[0m          [1;32mtest_dewarp[0m
+[1;32mcali_lens_focus[0m              [1;32mtest_digital_signature[0m
+[1;32mcali_lens_shading[0m            [1;32mtest_dptz[0m
+[1;32mcalib_utils.sh[0m               [1;32mtest_efm[0m
+[1;32mcheck_audioclk.sh[0m            [1;32mtest_eis_warp[0m
+[0;0mclut.bin[0m                     [1;32mtest_encode[0m
+[1;34mdata[0m                         [1;32mtest_fastosd[0m
+[1;32mdemo.sh[0m                      [1;32mtest_frame_sync[0m
+[1;32mdrop_caches.sh[0m               [1;32mtest_image[0m
+[1;32mdsp[0m                          [1;32mtest_lbr[0m
+[1;32mdsp_debug.sh[0m                 [1;32mtest_ldc[0m
+[1;32mdspintcore.sh[0m                [1;32mtest_loadbmp[0m
+[1;32mdsplog_cap[0m                   [1;32mtest_md5[0m
+[1;32mefm_test.sh[0m                  [1;32mtest_md_motbuf[0m
+[1;32mfish_center_calibration.sh[0m   [1;32mtest_memcpy[0m
+[1;32mfisheye_dewarp.sh[0m            [1;32mtest_mjpeg_filo[0m
+[0;0mfont_index.bin[0m               [1;32mtest_network_delay[0m
+[0;0mfont_map.bin[0m                 [1;32mtest_overlay[0m
+[1;32mgps_setup.sh[0m                 [1;32mtest_privacymask[0m
+[1;32mguard_sd_space[0m               [1;32mtest_qproi[0m
+[1;32mguard_vsync_loss[0m             [1;32mtest_sha256[0m
+[1;32mhostap.sh[0m                    [1;32mtest_smartrc[0m
+[1;32minit.sh[0m                      [0;0mtest_speaker.wav[0m
+[1;32misc_west_demo.sh[0m             [1;32mtest_statistics[0m
+[1;32mivaapp[0m                       [1;32mtest_stream[0m
+[1;32mivsampleapp[0m                  [1;32mtest_textinsert[0m
+[1;32mlens_shading_calibration.sh[0m  [1;32mtest_vin_cap[0m
+[1;32mloop_pm.sh[0m                   [1;32mtest_warp[0m
+[1;32mmediaserver.sh[0m               [1;32mtest_yuvcap[0m
+[1;32mml_setup.sh[0m                  [1;32mupgrade_partition[0m
+[1;32mmptool[0m                       [1;32mwifi_auto.sh[0m
+[1;32mplayback_4k.sh[0m               [1;32mwifi_setup.sh[0m
+[1;32mpll[0m                          [1;32mwifi_stress.sh[0m
+[1;32mrtsp_server[0m                  [1;32mwl_setup.sh[0m
+--ulb--
+[1;36m[[0m                                [1;36mnslookup[0m
+[1;36m[[[0m                               [1;36mod[0m
+[1;32maconnect[0m                         [1;32mopenssl[0m
+[1;32malsaloop[0m                         [1;36mopenvt[0m
+[1;32malsamixer[0m                        [1;36mpasswd[0m
+[1;32malsatplg[0m                         [1;36mpatch[0m
+[1;32malsaucm[0m                          [1;32mpba_upgrade[0m
+[1;32malsaunmute[0m                       [1;32mpgrep[0m
+[1;32mamidi[0m                            [1;32mpkill[0m
+[1;32mamixer[0m                           [1;32mplayback_svc[0m
+[1;32maplay[0m                            [1;32mpmap[0m
+[1;32maplaymidi[0m                        [1;36mprintf[0m
+[1;32mapps_launcher[0m                    [1;32mprlimit[0m
+[1;36mar[0m                               [1;36mpscan[0m
+[1;36marecord[0m                          [1;36mpstree[0m
+[1;32marecordmidi[0m                      [1;32mpulseaudio[0m
+[1;32maseqdump[0m                         [1;32mpwdx[0m
+[1;32maseqnet[0m                          [1;36mreadlink[0m
+[1;32maserver[0m                          [1;36mrealpath[0m
+[1;32maudio_svc[0m                        [1;32mrename[0m
+[1;36mawk[0m                              [1;32mrenice[0m
+[1;36mbasename[0m                         [1;36mreset[0m
+[1;36mbunzip2[0m                          [1;36mresize[0m
+[1;32mbusctl[0m                           [1;32mrev[0m
+[1;36mbzcat[0m                            [1;36mrpm2cpio[0m
+[1;32mbzdiff[0m                           [1;32mrtsp_svc[0m
+[1;32mbzgrep[0m                           [1;36mrx[0m
+[1;32mbzip2[0m                            [1;32mscript[0m
+[1;32mbzip2recover[0m                     [1;32mscriptreplay[0m
+[1;32mbzmore[0m                           [1;36mseq[0m
+[1;32mc_rehash[0m                         [1;32msetarch[0m
+[1;32mcal[0m                              [1;36msetkeycodes[0m
+[1;32mchrt[0m                             [1;32msetsid[0m
+[1;36mchvt[0m                             [1;32msetterm[0m
+[1;36mcksum[0m                            [1;36msha1sum[0m
+[1;36mclear[0m                            [1;36msha256sum[0m
+[1;36mcmp[0m                              [1;36msha3sum[0m
+[1;32mcol[0m                              [1;36msha512sum[0m
+[1;32mcolcrt[0m                           [1;36mshuf[0m
+[1;32mcolrm[0m                            [1;32msip_reg[0m
+[1;32mcolumn[0m                           [1;32msip_svc[0m
+[1;32mcoredumpctl[0m                      [1;32mskill[0m
+[1;36mcrontab[0m                          [1;32mslabtop[0m
+[1;32mcurl[0m                             [1;36msmemcap[0m
+[1;36mcut[0m                              [1;32msnice[0m
+[1;32mdbus-binding-tool[0m                [1;36msort[0m
+[1;32mdbus-cleanup-sockets[0m             [1;36msplit[0m
+[1;32mdbus-daemon[0m                      [1;32mssh-keygen[0m
+[1;32mdbus-monitor[0m                     [1;36mstrings[0m
+[1;32mdbus-run-session[0m                 [1;36msum[0m
+[1;32mdbus-send[0m                        [1;32mswitch-audio-type[0m
+[1;32mdbus-uuidgen[0m                     [1;32msys_svc[0m
+[1;36mdc[0m                               [1;32msystemctl[0m
+[1;36mdeallocvt[0m                        [1;32msystemd-analyze[0m
+[1;36mdiff[0m                             [1;32msystemd-ask-password[0m
+[1;36mdirname[0m                          [1;32msystemd-cat[0m
+[1;36mdos2unix[0m                         [1;32msystemd-cgls[0m
+[1;36mdu[0m                               [1;32msystemd-cgtop[0m
+[1;36mdumpleases[0m                       [1;36msystemd-coredumpctl[0m
+[1;32mefm_src_svc[0m                      [1;32msystemd-delta[0m
+[1;36meject[0m                            [1;32msystemd-detect-virt[0m
+[1;36menv[0m                              [1;32msystemd-inhibit[0m
+[1;32meu-addr2line[0m                     [1;32msystemd-machine-id-setup[0m
+[1;32meu-ar[0m                            [1;32msystemd-notify[0m
+[1;32meu-elfcmp[0m                        [1;32msystemd-nspawn[0m
+[1;32meu-elflint[0m                       [1;32msystemd-path[0m
+[1;32meu-findtextrel[0m                   [1;32msystemd-run[0m
+[1;32meu-make-debug-archive[0m            [1;36msystemd-stdio-bridge[0m
+[1;32meu-nm[0m                            [1;32msystemd-sysusers[0m
+[1;32meu-objdump[0m                       [1;32msystemd-tmpfiles[0m
+[1;32meu-ranlib[0m                        [1;32msystemd-tty-ask-password-agent[0m
+[1;32meu-readelf[0m                       [1;36mtac[0m
+[1;32meu-size[0m                          [1;36mtail[0m
+[1;32meu-stack[0m                         [1;32mtailf[0m
+[1;32meu-strings[0m                       [1;32mtaskset[0m
+[1;32meu-strip[0m                         [1;36mtee[0m
+[1;32meu-unstrip[0m                       [1;36mtelnet[0m
+[1;32mevent_svc[0m                        [1;36mtest[0m
+[1;36mexpand[0m                           [1;32mtest_api_helper[0m
+[1;36mexpr[0m                             [1;32mtest_api_helper_notify[0m
+[1;32mfallocate[0m                        [1;32mtest_audio_service_air_api[0m
+[1;36mfgconsole[0m                        [1;32mtest_efm_src_service_air_api[0m
+[1;36mfind[0m                             [1;32mtest_event_plugin[0m
+[1;32mflock[0m                            [1;32mtest_event_service_air_api[0m
+[1;36mfold[0m                             [1;32mtest_hibernation_air_api[0m
+[1;32mfree[0m                             [1;32mtest_image_service_air_api[0m
+[1;36mftpget[0m                           [1;32mtest_media_service_dyn_air_api[0m
+[1;36mftpput[0m                           [1;32mtest_oryx_adevice[0m
+[1;36mfuser[0m                            [1;32mtest_oryx_playback_new[0m
+[1;32mgetopt[0m                           [1;32mtest_oryx_video_edit[0m
+[1;36mgroups[0m                           [1;32mtest_playback_service_air_api[0m
+[1;36mhd[0m                               [1;32mtest_service_manager[0m
+[1;36mhead[0m                             [1;32mtest_sip_service_air_api[0m
+[1;32mhexdump[0m                          [1;32mtest_system_service_air_api[0m
+[1;36mhostid[0m                           [1;32mtest_video_edit_service_air_api[0m
+[1;32mhostnamectl[0m                      [1;32mtest_video_service_cfg_air_api[0m
+[1;36mid[0m                               [1;32mtest_video_service_dyn_air_api[0m
+[1;32midn[0m                              [1;36mtftp[0m
+[1;32miecset[0m                           [1;36mtime[0m
+[1;32mimg_svc[0m                          [1;32mtimedatectl[0m
+[1;36minstall[0m                          [1;36mtimeout[0m
+[1;32mionice[0m                           [1;32mtload[0m
+[1;32mipcmk[0m                            [1;32mtop[0m
+[1;32mipcrm[0m                            [1;36mtr[0m
+[1;32mipcs[0m                             [1;36mtraceroute[0m
+[1;32miperf[0m                            [1;36mtruncate[0m
+[1;32misosize[0m                          [1;36mtty[0m
+[1;32mjournalctl[0m                       [1;36mttysize[0m
+[1;36mkillall[0m                          [1;32mudevadm[0m
+[1;32mkmod[0m                             [1;32mul[0m
+[1;32mlast[0m                             [1;36munexpand[0m
+[1;36mlastb[0m                            [1;36muniq[0m
+[1;36mless[0m                             [1;36munix2dos[0m
+[1;36mlinux32[0m                          [1;36munlink[0m
+[1;36mlinux64[0m                          [1;32munshare[0m
+[1;32mlocalectl[0m                        [1;36munzip[0m
+[1;32mlogger[0m                           [1;32muptime[0m
+[1;32mloginctl[0m                         [1;36musers[0m
+[1;36mlogname[0m                          [1;32mutmpdump[0m
+[1;32mlook[0m                             [1;36muudecode[0m
+[1;32mlscpu[0m                            [1;36muuencode[0m
+[1;32mlslocks[0m                          [1;32muuidgen[0m
+[1;36mlsof[0m                             [1;32mvideo_edit_svc[0m
+[1;36mlspci[0m                            [1;32mvideo_service_operation_guide[0m
+[1;36mlsusb[0m                            [1;32mvideo_svc[0m
+[1;32mlua[0m                              [1;36mvlock[0m
+[1;32mluac[0m                             [1;32mvmstat[0m
+[1;32mmachinectl[0m                       [1;32mw[0m
+[1;32mmcookie[0m                          [1;32mwall[0m
+[1;36mmd5sum[0m                           [1;32mwatch[0m
+[1;32mmedia_svc[0m                        [1;36mwc[0m
+[1;32mmesg[0m                             [1;36mwget[0m
+[1;36mmicrocom[0m                         [1;32mwhereis[0m
+[1;36mmkfifo[0m                           [1;36mwhich[0m
+[1;32mnamei[0m                            [1;36mwho[0m
+[1;36mnc[0m                               [1;36mwhoami[0m
+[1;32mnet_svc[0m                          [1;36mwhois[0m
+[1;32mnm-online[0m                        [1;32mwrite[0m
+[1;32mnmcli[0m                            [1;36mxargs[0m
+[1;36mnmeter[0m                           [1;32mxmlcatalog[0m
+[1;36mnohup[0m                            [1;32mxmllint[0m
+[1;32mnsenter[0m                          [1;36myes[0m
+/ # echo ==SEARCH==; find /usr /bin /sbin /opt /lib -maxdepth 4 \( -iname '*rtsp
+*' -o -iname '*stream*' -o -iname '*encode*' -o -iname '*h264*' \) 2>/dev/null
+==SEARCH==
+/usr/bin/uuencode
+/usr/bin/rtsp_svc
+/usr/lib/pulse-9.0/modules/module-stream-restore.so
+/usr/lib/pulse-9.0/modules/module-rescue-streams.so
+/usr/lib/libamstream-iid-playback.so.2
+/usr/lib/libamstream-iid-record.so.2.0.0
+/usr/lib/libamstream-iid-record.so.2
+/usr/lib/libamstream-record.so.2
+/usr/lib/libamstream-engine-record.so.2
+/usr/lib/libamstream-iid-playback.so.2.0.0
+/usr/lib/libamstream-record.so.2.0.0
+/usr/lib/libamjpeg-encoder.so.1.0.0
+/usr/lib/libamprotocol-rtsp.so.2
+/usr/lib/libamstream-engine-playback.so.2
+/usr/lib/libamstream-amf.so.1
+/usr/lib/libamstream-playback.so.2.0.0
+/usr/lib/libamstream-engine-playback.so.2.0.0
+/usr/lib/libamstream-amf.so.1.0.1
+/usr/lib/libamstream-engine-record.so.2.0.0
+/usr/lib/libamjpeg-encoder.so.1
+/usr/lib/libamstream-playback.so.2
+/usr/lib/libamprotocol-rtsp.so.2.0.0
+/usr/local/bin/rtsp_server
+/usr/local/bin/test_stream
+/usr/local/bin/switch_encode_test
+/usr/local/bin/test_encode
+/opt/oryx/apps/rtsp_server.acs
+/opt/oryx/video/stream_fmt.acs
+/opt/oryx/video/stream_cfg.acs
+/opt/oryx/stream
+/ # echo ==INITD==; ls /etc/init.d 2>/dev/null; echo --systemd--; ls /etc/system
+d/system 2>/dev/null
+==INITD==
+[0;0mREADME[0m
+--systemd--
+[1;36mdbus-org.freedesktop.NetworkManager.service[0m
+[1;36mdbus-org.freedesktop.nm-dispatcher.service[0m
+[0;0mmedia-auto-mount@.service[0m
+[1;34mmulti-user.target.wants[0m
+[1;34mnetwork-online.target.wants[0m
+/ # 

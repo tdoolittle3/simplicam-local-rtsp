@@ -1,0 +1,1 @@
+for u in systemServices applicationServices cameraAgent; do echo "==== $u ===="; cat /usr/lib/systemd/system/$u.service; done

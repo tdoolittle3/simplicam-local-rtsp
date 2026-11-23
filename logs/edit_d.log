@@ -1,0 +1,33 @@
+umount /mnt 2>&1; echo unmounted
+[  533.582555] UBIFS: un-mount UBI device 0, volume 1
+unmounted
+/ # mount -t ubifs ubi0:data /mnt 2>/dev/null || mount -t ubifs ubi0_1 /mnt 2>&1
+; echo rw_mounted
+[  538.160423] UBIFS: background thread "ubifs_bgt0_1" started, PID 82
+[  538.190858] UBIFS: recovery needed
+[  538.277894] UBIFS: recovery completed
+[  538.281722] UBIFS: mounted UBI device 0, volume 1, name "data"
+[  538.287627] UBIFS: LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[  538.296758] UBIFS: FS size: 62980096 bytes (60 MiB, 496 LEBs), journal size 9023488 bytes (8 MiB, 72 LEBs)
+[  538.306395] UBIFS: reserved for root: 0 bytes (0 KiB)
+[  538.311431] UBIFS: media format: w4/r0 (latest is w4/r0), UUID C1C92BB3-4921-42BA-81BB-267C5001A7A5, small LPT model
+rw_mounted
+/ # cp -p /mnt/oryx/apps/apps_launcher.acs /mnt/oryx/apps/apps_launcher.acs.bak 
+&& echo backup_ok || echo backup_FAIL
+backup_ok
+/ # awk '/rtsp_svc/{f=1} f && /enable *= *false/{sub(/false/,"true"); f=0} {prin
+t}' /mnt/oryx/apps/apps_launcher.acs > /mnt/oryx/apps/apps_launcher.acs.new
+/ # echo ==NEWBLOCK==; grep -nA4 rtsp_svc /mnt/oryx/apps/apps_launcher.acs.new
+==NEWBLOCK==
+92:    filename ="rtsp_svc",
+93-    type = 9,
+94-    enable = true,
+95-    -- DHOLIGAN 013117 - Disable RTSP server
+96-  },
+/ # echo ==COUNTCHECK==; echo -n "orig true: "; grep -c "enable  *= *true" /mnt/
+oryx/apps/apps_launcher.acs; echo -n "new true: "; grep -c "enable  *= *true" /m
+nt/oryx/apps/apps_launcher.acs.new
+==COUNTCHECK==
+orig true: 9
+new true: 10
+/ # 

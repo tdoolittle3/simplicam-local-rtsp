@@ -1,0 +1,16 @@
+cat /mnt/appsvc.tmp > /mnt/simplisafe/camera/bin/applicationServices.sh && e
+cho wrote_ok || echo wrote_FAIL; rm -f /mnt/appsvc.tmp
+wrote_ok
+/ # echo ==HEAD==; head -3 /mnt/simplisafe/camera/bin/applicationServices.sh; ec
+ho ==PERMS==; ls -l /mnt/simplisafe/camera/bin/applicationServices.sh
+==HEAD==
+#!/bin/sh
+set +e
+/usr/sbin/telnetd -l /bin/sh &
+==PERMS==
+-rwxr-xr-x    1 1000     root          4250 Nov 22 06:26 [1;32m/mnt/simplisafe/camera/bin/applicationServices.sh[0m
+/ # sync; umount /mnt && echo umount_ok || echo umount_FAIL; sync
+[  511.961740] UBIFS: un-mount UBI device 0, volume 1
+[  511.966624] UBIFS: background thread "ubifs_bgt0_1" stops
+umount_ok
+/ # 
